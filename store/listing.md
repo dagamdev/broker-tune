@@ -92,7 +92,7 @@ Esta extensión es una herramienta independiente diseñada para mejorar la exper
 
 **Acceso a quotex.com, qxbroker.com y pocketoption.com**
 
-> La extensión modifica la interfaz de estas páginas. qxbroker.com es el dominio anterior de Quotex.
+> La extensión solo funciona en las webs de Quotex (quotex.com y qxbroker.com, su dominio anterior) y Pocket Option (pocketoption.com). Necesita acceso a esas páginas para aplicar las funciones que el usuario activa: ocultar paneles, cambiar el tema, añadir atajos de teclado y mostrar avisos. No accede a ningún otro sitio ni recopila o envía datos.
 
 **Código remoto:** no se usa.
 
@@ -100,10 +100,14 @@ Esta extensión es una herramienta independiente diseñada para mejorar la exper
 
 ## Imágenes
 
+La tienda admite cinco capturas como máximo.
+
 | Archivo | Uso |
 |---|---|
 | `screenshot-1-quotex.png` | Captura, 1280×800 |
 | `screenshot-2-pocket-option.png` | Captura, 1280×800 |
 | `screenshot-3-functions.png` | Captura, 1280×800 |
+| `screenshot-4-pocket-option-clean.png` | Captura, 1280×800 |
+| `screenshot-5-fullscreen-panel.png` | Captura, 1280×800 |
 | `promo-tile.png` | Imagen promocional pequeña, 440×280 |
 | `../icons/icon-128.png` | Icono de la tienda |
