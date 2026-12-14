@@ -70,10 +70,6 @@ body{
   justify-content: center;
   column-gap: 12px;
 
-  img {
-    border-radius: 50%;
-  }
-
   h1 {
     font: bold;
     font-size: x-large;
