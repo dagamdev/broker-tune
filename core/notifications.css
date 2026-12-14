@@ -1,0 +1,90 @@
+/* Notifications */
+
+.bt-notifications-container {
+  position: fixed;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  z-index: 9999;
+}
+
+.bt-notification {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 10px;
+  max-width: 350px;
+  padding: 8px;
+
+  border-radius: 10px;
+  background: var(--bt-notification-bg);
+
+  color: var(--bt-notification-text);
+  font-size: 13px;
+
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+
+  opacity: 0;
+  transform: translateY(-10px);
+  animation: bt-fade-in .8s ease forwards;
+  transition: background .5s ease;
+}
+
+/* Contenido */
+.bt-content {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Icono */
+.bt-icon {
+  font-size: 14px;
+}
+
+/* Texto */
+.bt-title {
+  font-weight: 500;
+}
+
+.bt-desc {
+  font-size: 12px;
+  opacity: 0.6;
+}
+
+/* Botón cerrar */
+.bt-close {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 12px;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.bt-close:hover {
+  color: #fff;
+}
+
+/* Estados */
+.bt-notification.success {
+  border-left: 4px solid #22c55e; /* verde */
+}
+
+.bt-notification.danger {
+  border-left: 4px solid #ef4444; /* rojo */
+}
+
+/* Animación */
+@keyframes bt-fade-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

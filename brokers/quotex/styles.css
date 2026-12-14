@@ -1,0 +1,199 @@
+/* .app__sidebar: barra izquierda · .NDp4c: sentimiento del mercado · .WwAfP: panel de operar
+   .NDbAT: botones del gráfico · .xO39Y: reloj · .zCaxg: información del par */
+
+.cleanInterface, .superCleanMode {
+  .app__sidebar, .trading-chart__left, .NDp4c {
+    display: none !important;
+  }
+
+  .trading-chart__wrapper {
+    padding: 0;
+  }
+
+  .trading-chart__indicators, .xO39Y, .zCaxg {
+    margin-left: 0;
+  }
+
+  .app.app--fixed {
+    padding-left: 0 !important;
+
+    &.app--sidepanel-open {
+      padding-left: 230px !important;
+    }
+  }
+
+  .app__sidepanel, .NDbAT {
+    left: 0 !important;
+  }
+}
+
+.superCleanMode {
+  header.rgx9T, .WwAfP {
+    display: none !important;
+  }
+
+  .app__page main {
+    max-height: 100vh !important;
+  }
+}
+
+.hideMarketSentiment {
+  .trading-chart__left, .NDp4c {
+    display: none;
+  }
+
+  .trading-chart__wrapper {
+    padding: 0;
+  }
+
+  .trading-chart__indicators, .xO39Y, .zCaxg {
+    margin-left: 0;
+  }
+
+  .NDbAT {
+    left: 0 !important;
+  }
+}
+
+.priceNotificationNavigation {
+  .YaUZy {
+    cursor: pointer !important;
+  }
+}
+
+#trade-button button:disabled{
+  cursor: not-allowed !important;
+}
+
+.deepDarkMode {
+  --bg-color: #0f0f0f;      
+  --bg-secondary: #1a1a1a; 
+  --border: #2a2a2a;  
+  --hover-color: #242424;
+
+  --sidebar-bg-color: var(--bg-color);
+  --page-bg-color-0: var(--bg-color);
+  --page-bg-color-100: #141414;
+  --sidepanel-bg-dark: var(--bg-color);
+  --popover-bg-item: var(--bg-color);
+  --graph-tab-bg-active: var(--bg-color);
+
+  --sidebar-bg-button: var(--bg-secondary);
+  --sidebar-bg-section: var(--bg-secondary);
+  --graph-tab-fixed-bg: var(--bg-secondary);
+  --deal-list-bg: var(--bg-secondary);
+  --graph-tab-bg: var(--bg-secondary);
+  --usermenu-bg: var(--bg-secondary);
+  --header-notifications-bg: var(--bg-secondary);
+  --deal-list-tab-bg-active: var(--bg-secondary);
+  --chart-bg-panel: var(--bg-secondary);
+  --chart-bg-line: var(--bg-secondary);
+  
+  --header-notifications-bg-hover: var(--hover-color);
+  --usermenu-bg-hover: var(--hover-color);
+  --usermenu-bg-dropdown: var(--hover-color);
+  --sidebar-bg-button-hover: var(--hover-color);
+  --color-white: var(--hover-color);
+  
+  --graph-tab-border: var(--border);
+  --graph-tab-bg-hover: var(--border);
+  --deal-list-tabs-bg: var(--border);
+  --chart-br-panel: var(--border);
+
+  --graph-tab-box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+  --chart-bg-button: hsla(0, 0%, 100%, .05);
+
+  .Vd53z .Zxbe5 {
+    cursor: not-allowed;
+  }
+}
+
+/* Colores de Quotex para las notificaciones de la extensión */
+.bt-notifications-container {
+  --bt-notification-bg: var(--deal-list-bg);
+  --bt-notification-text: var(--trades-bg-title);
+}
+
+.dark .bt-notifications-container {
+  --bt-notification-bg: var(--page-bg-color-100);
+}
+
+/* Custom menu right click */
+#bt-context-menu {
+  z-index: 9999;
+  display: none;
+  position: absolute;
+
+  &.show {
+    display: block;
+  }
+
+  .items { 
+    display: flex;
+    background-color: var(--bg-color-bt);
+    color: var(--text-color-bt);
+    flex-direction: column;
+    border-radius: 10px;
+    border: solid 1px var(--border-bt);
+    align-items: start;
+  }
+
+  button, .menu-item {
+    padding: 8px 12px;
+    width: 100%;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  button:hover, .menu-item:hover {
+    background-color: var(--hover-bt);
+  }
+
+  hr {
+    width: calc(100% - 24px);
+    background-color: var(--text-color-bt);
+    margin: 8px 12px;
+  }
+
+  .toggle-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+  }
+
+  .menu-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .switch {
+    width: 34px;
+    height: 18px;
+    border-radius: 999px;
+    background: #3a3a3a;
+    position: relative;
+    transition: 0.15s;
+  }
+
+  .switch-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    transition: 0.15s;
+  }
+
+  .switch.active {
+    background: #22c55e;
+  }
+
+  .switch.active .switch-thumb {
+    left: 18px;
+  }
+}

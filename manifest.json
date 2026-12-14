@@ -1,10 +1,11 @@
 {
   "manifest_version": 3,
-  "name": "Quotex tools",
-  "version": "2.10.13",
-  "description": "Herramientas para el Broker Quotex basado en binarias",
+  "name": "BrokerTune",
+  "version": "3.0.0",
+  "description": "Mejora la interfaz de tu broker: modos limpios, tema oscuro profundo, atajos de teclado y más.",
   "permissions": ["scripting", "storage", "tabs"],
   "host_permissions": [
+    "https://quotex.com/*",
     "https://qxbroker.com/*"
   ],
   "icons": {
@@ -16,26 +17,30 @@
   "content_scripts": [
     {
       "matches": [
+        "https://quotex.com/*",
         "https://qxbroker.com/*"
-      ], 
+      ],
       "css": [
-        "scripts/styles.css",
-        "scripts/modal.css"
+        "core/panel.css",
+        "core/notifications.css",
+        "brokers/quotex/styles.css"
       ],
       "js": [
-        "utils/constants.js",
-        "utils/handlers.js",
-        "utils/variables.js",
-        "utils/functions.js",
-        "utils/chrome.js",
-        "events/load.js",
-        "events/visibilityChange.js",
-        "events/resize.js",
-        "events/click.js",
-        "events/change.js",
-        "events/contextmenu.js",
-        "scripts/DOM.js",
-        "scripts/content.js"
+        "brokers/registry.js",
+        "brokers/quotex/config.js",
+        "brokers/quotex/selectors.js",
+        "brokers/quotex/handlers.js",
+        "brokers/quotex/page-events.js",
+        "brokers/quotex/context-menu.js",
+        "core/state.js",
+        "core/dom.js",
+        "core/theme.js",
+        "core/notifications.js",
+        "core/panel.js",
+        "core/features.js",
+        "core/shortcuts.js",
+        "core/observers.js",
+        "core/main.js"
       ],
       "all_frames": true
     }

@@ -1,78 +1,105 @@
 'use strict'
 
-document.addEventListener('DOMContentLoaded', () => {
-  console.log('DOMContentLoaded')
+// De momento el popup solo gestiona Quotex; más adelante detectará el broker de la pestaña abierta
+const broker = BROKERS.quotex
+const { features } = broker
+const featureKeys = Object.keys(features)
 
+/** @type {Record<string, boolean>} */
+let featureStates = Object.fromEntries(featureKeys.map(key => [key, false]))
+
+let theme = broker.defaultTheme, compactMode = false
+
+document.addEventListener('DOMContentLoaded', () => {
   const { name, version } = chrome.runtime.getManifest()
+  document.title = name
   document.getElementById('title').textContent = name
   document.getElementById('version').textContent = 'v' + version
 
   localStorageGet(null, (result) => {
     if (result.featureStates) featureStates = result.featureStates
-    theme = result.theme || 'black'
+    if (result.theme) theme = result.theme
+    if (result.compactMode) compactMode = result.compactMode
 
-    if (theme !== 'black' || featureStates.deepDarkMode) {
-      document.body.classList.remove('black')
-      document.body.classList.add(featureStates.deepDarkMode ? 'deepDarkMode' : theme)
-    }
-
-    const container = document.querySelector('.container')
-    featureKeys.forEach(key => {
-      const value = featureStates[key]
-      const feature = features[key]
-      
-      container.insertAdjacentHTML('beforeend', 
-        `<article class="feature${feature.inDevelopment ? ' disabled' : ''}"${feature.inDevelopment ? ` title="En desarrollo"` : ''}>
-          <div class="feature-info">
-            <div class="feature-title">${feature.name}</div>
-            <div class="feature-desc">
-              ${feature.description}
-            </div>
-          </div>
-
-          <label class="switch">
-            <input type="checkbox" id="${key}"${value ? ` checked="true"` : ''}>
-            <span class="slider"></span>
-          </label>
-        </article>`
-      )
-    })
-
+    updatePopupTheme()
+    updateCompactMode()
     updateActiveFeaturesCount()
-    if (result.compactMode) {
-      compactMode = result.compactMode
-      document.body.classList.add('compact')
-      document.getElementById('toggleCompactMode').textContent = compactMode ? 'Expandir' : 'Compactar'
-    }
 
+    document.querySelector('.container').innerHTML = featureKeys.map(createFeature).join('')
     document.body.classList.remove('hiden')
   })
 })
 
-document.addEventListener('change', changeEvent)
+document.addEventListener('change', ({ target }) => {
+  if (!(target instanceof HTMLInputElement) || !featureKeys.includes(target.id)) return
 
-document.addEventListener('click', ev => {
-  if (!ev.target instanceof HTMLInputElement) return
-  const { id } = ev.target
+  const { id, checked } = target
+  featureStates[id] = checked
 
-  if (id === 'toggleCompactMode') {
-    compactMode = !compactMode
+  if (id === 'deepDarkMode') updatePopupTheme()
+  updateActiveFeaturesCount()
 
-    localStorageSet({ ['compactMode']: compactMode }, () => {
-      ev.target.textContent = compactMode ? 'Expandir' : 'Compactar'
-      if (compactMode) {
-        document.body.classList.add('compact')
-      } else {
-        document.body.classList.remove('compact')
-      }
-      chrome.tabs.query({ url: ["*://*.qxbroker.com/*"] }, (tabs) => {
-        tabs.forEach(tab => {
-          chrome.tabs.sendMessage(tab.id, {
-            type: 'UPDATE_COMPACTMODE',
-            newState: compactMode
-          })
-        })
-      })
-    })
-  }
+  localStorageSet({ featureStates }, () => {
+    sendToBrokerTabs({ type: 'UPDATE_FEATURE', featureName: id, newState: checked })
+  })
 })
+
+document.addEventListener('click', ({ target }) => {
+  if (target.id !== 'toggleCompactMode') return
+
+  compactMode = !compactMode
+  updateCompactMode()
+
+  localStorageSet({ compactMode }, () => {
+    sendToBrokerTabs({ type: 'UPDATE_COMPACTMODE', newState: compactMode })
+  })
+})
+
+/**
+ * @param {string} featureName
+ */
+function createFeature (featureName) {
+  const { name, description, inDevelopment } = features[featureName]
+
+  return `<article class="feature${inDevelopment ? ' disabled' : ''}"${inDevelopment ? ' title="En desarrollo"' : ''}>
+    <div class="feature-info">
+      <div class="feature-title">${name}</div>
+      <div class="feature-desc">
+        ${description}
+      </div>
+    </div>
+
+    <label class="switch">
+      <input type="checkbox" id="${featureName}"${featureStates[featureName] ? ' checked="true"' : ''}>
+      <span class="slider"></span>
+    </label>
+  </article>`
+}
+
+function updatePopupTheme () {
+  document.body.classList.remove('deepDarkMode', broker.defaultTheme, theme)
+  document.body.classList.add(featureStates.deepDarkMode ? 'deepDarkMode' : theme)
+}
+
+function updateCompactMode () {
+  document.body.classList.toggle('compact', compactMode)
+  document.getElementById('toggleCompactMode').textContent = compactMode ? 'Expandir' : 'Compactar'
+}
+
+function updateActiveFeaturesCount () {
+  const active = Object.values(featureStates).filter(Boolean).length
+
+  document.getElementById('activeFeaturesCount').textContent = `${active} / ${featureKeys.length} funciones activas`
+}
+
+/**
+ * @param {{ type: string } & Record<string, any>} message
+ */
+function sendToBrokerTabs (message) {
+  chrome.tabs.query({ url: getBrokerTabPatterns(broker) }, (tabs) => {
+    tabs.forEach(tab => {
+      // Falla si la extensión no está activa en esa pestaña; no afecta a las demás
+      chrome.tabs.sendMessage(tab.id, message).catch(() => {})
+    })
+  })
+}
