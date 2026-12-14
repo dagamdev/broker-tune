@@ -2,15 +2,7 @@
 
 Se publica como actualización de la ficha de **Quotex tools**.
 
-## Paquete
-
-Con los cambios ya en un commit, desde la carpeta del proyecto:
-
-```powershell
-git archive --format=zip -o "..\BrokerTune v3.0.0.zip" HEAD
-```
-
-El paquete no incluye `.git` ni esta carpeta. Antes de cada publicación hay que subir `version` en `manifest.json`.
+El paquete se genera como explica la [guía de desarrollo](../docs/development.md#publicar-una-versión).
 
 ## Descripción
 
