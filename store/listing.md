@@ -6,26 +6,66 @@ El paquete se genera como explica la [guía de desarrollo](../docs/development.m
 
 ## Descripción
 
-> BrokerTune mejora la interfaz de Quotex y Pocket Option para que te concentres en el gráfico. Activa solo las funciones que necesites: cada broker guarda sus propios ajustes.
->
-> EN LOS DOS BROKERS
-> • Vista Limpia: oculta la barra lateral y el sentimiento del mercado. Puedes seguir operando.
-> • Vista Solo gráfico: deja solo el gráfico y los activos abiertos. Ideal para análisis o backtesting.
-> • Oscuro profundo: un tema más oscuro que el del broker.
-> • Ocultar el sentimiento del mercado.
-> • Atajos de teclado para cambiar de activo y de temporalidad.
->
-> SOLO EN QUOTEX
-> • Expiración al cierre de vela.
-> • Bloqueo de compra y venta en los últimos 30 segundos de la vela de 1 minuto.
-> • Aviso cuando cambia el payout del activo abierto.
-> • Abrir el activo desde las notificaciones de precio.
-> • Menú de clic derecho con herramientas de dibujo.
->
-> PRIVACIDAD
-> BrokerTune no recopila ni envía datos. Tus ajustes se guardan solo en tu navegador.
->
-> BrokerTune es un proyecto independiente de Dagamdev. No está afiliado a Quotex ni a Pocket Option, ni respaldado por ellos. No opera por ti ni da señales o consejos de inversión.
+Sigue el estilo de la ficha de Quotex tools 2.10.13: emoji, nombre de la función y una frase.
+
+```text
+BrokerTune es una extensión diseñada para mejorar la experiencia de trading en Quotex y Pocket Option, agregando herramientas que hacen la plataforma más cómoda, rápida y limpia para operar. Antes se llamaba Quotex Tools.
+
+Activa solo las funciones que necesites: cada broker guarda sus propios ajustes.
+
+Características principales (Quotex y Pocket Option)
+
+🧹 Vista Limpia
+Oculta la barra lateral y el sentimiento del mercado para reducir distracciones y dejar más espacio para el gráfico. Puedes seguir operando.
+
+🧪 Vista Solo gráfico (Backtesting)
+Oculta casi todos los paneles del broker dejando solo el gráfico y los activos abiertos. Ideal para análisis o backtesting visual.
+
+🌙 Oscuro profundo
+Aplica un tema aún más oscuro al broker para reducir el brillo y mejorar la concentración durante el trading.
+
+📉 Ocultar sentimiento del mercado
+Oculta la barra que muestra el porcentaje de traders en cada dirección.
+
+⌨️ Atajos de teclado para activos
+Permite abrir los activos de la lista usando atajos de teclado.
+
+⏳ Atajos para temporalidades
+Permite cambiar la temporalidad del gráfico usando atajos de teclado.
+
+🖥️ Panel en pantalla completa
+Añade un botón para cambiar las funciones sin salir de la pantalla completa.
+
+Solo en Quotex
+
+⏱️ Expiración al cierre de vela
+Ajusta automáticamente el tiempo de expiración a la finalización de la vela de 1m.
+
+🔒 Bloqueo en los últimos 30s de vela
+Deshabilita los botones de compra y venta durante los últimos 30 segundos de la vela actual para evitar operar en la siguiente vela, solo para la temporalidad de 1m.
+
+⚠️ Cambio de payout
+Notifica cuando cambia el porcentaje de pago del activo abierto.
+
+🔔 Navegar desde notificaciones
+Permite hacer clic en las notificaciones de precio para abrir automáticamente el activo donde se generó la alerta.
+
+🖱️ Menú contextual avanzado
+Reemplaza el menú de clic derecho del gráfico por uno personalizado con herramientas de dibujo y accesos rápidos.
+
+Beneficios:
+- Interfaz de trading más limpia
+- Una sola extensión para Quotex y Pocket Option
+- Configuración automática de expiración (Quotex)
+- Menos distracciones mientras operas
+- Mejor enfoque en el gráfico
+
+Privacidad:
+BrokerTune no recopila ni envía datos. Tus ajustes se guardan solo en tu navegador.
+
+Nota:
+Esta extensión es una herramienta independiente diseñada para mejorar la experiencia de usuario en las plataformas Quotex y Pocket Option. No está afiliada ni es oficial de Quotex ni de Pocket Option. No opera por ti ni da señales o consejos de inversión.
+```
 
 ## Novedades de la 3.0.0
 
