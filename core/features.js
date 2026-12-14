@@ -24,7 +24,7 @@ async function syncSettings () {
   const settings = await loadSettings(activeBroker.id)
   const newStates = getKnownFeatureStates(settings)
 
-  compactMode = settings.compactMode
+  setCompactMode(settings.compactMode)
   if (settings.theme) theme = settings.theme
 
   featureKeys.forEach(featureKey => toggleFeature(featureKey, newStates[featureKey]))

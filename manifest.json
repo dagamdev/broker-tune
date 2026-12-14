@@ -2,11 +2,10 @@
   "manifest_version": 3,
   "name": "BrokerTune",
   "version": "3.0.0",
-  "description": "Mejora la interfaz de tu broker: modos limpios, tema oscuro profundo, atajos de teclado y más.",
+  "description": "Mejora la interfaz de Quotex y Pocket Option: modos limpios, tema oscuro profundo, atajos de teclado y más.",
   "permissions": [
     "scripting",
-    "storage",
-    "tabs"
+    "storage"
   ],
   "host_permissions": [
     "https://quotex.com/*",

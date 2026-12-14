@@ -1,19 +1,10 @@
-// Quotex no identifica sus herramientas de dibujo, así que se buscan por el nombre que muestra en cada idioma.
-const DRAW_LABELS = {
-  en: {
-    horizontalLine: 'Horizontal line',
-    verticalLine: 'Vertical line',
-    trendLine: 'Trend Line',
-    ray: 'Ray',
-    fibonacciRetracement: 'Fibonacci Retracement'
-  },
-  es: {
-    horizontalLine: 'Línea horizontal',
-    verticalLine: 'Línea vertical',
-    trendLine: 'Línea del trend',
-    ray: 'Rayo',
-    fibonacciRetracement: 'Retroceso de Fibonacci'
-  }
+// Nombre en inglés de cada herramienta de dibujo, que es también su clave en los archivos de idioma de Quotex
+const DRAW_NAMES = {
+  horizontalLine: 'Horizontal line',
+  verticalLine: 'Vertical line',
+  trendLine: 'Trend Line',
+  ray: 'Ray',
+  fibonacciRetracement: 'Fibonacci Retracement'
 }
 
 extendBroker('quotex', {
@@ -26,10 +17,14 @@ extendBroker('quotex', {
 
   onClick ({ target }) {
     const menu = getContextMenu()
-    if (menu && !menu.contains(target)) menu.classList.remove('show')
+    const isSettings = target.id === 'setting-menu'
+    const { draw } = target.dataset
 
-    if (target.id === 'setting-menu') toggleQuotexSettings(2)
-    if (target.dataset.draw) selectDrawTool(target.dataset.draw)
+    // Se cierra al hacer clic fuera o al elegir una opción
+    if (menu && (isSettings || draw || !menu.contains(target))) menu.classList.remove('show')
+
+    if (isSettings) toggleQuotexSettings(2)
+    if (draw) selectDrawTool(draw)
   }
 })
 
@@ -47,7 +42,7 @@ function createContextMenu () {
       <button data-draw="trendLine">Línea de tendencia</button>
       <button data-draw="ray">Rayo</button>
       <button data-draw="fibonacciRetracement">Retroceso de Fibonacci</button>
-      <hr></hr>
+      <hr>
       <button id="setting-menu">⚙️ Configuración</button>
     </div>
   `
@@ -79,12 +74,44 @@ function showContextMenu (x, y) {
 async function selectDrawTool (drawName) {
   const { drawButton, drawItem } = selectors.advancedContextMenu
   const getItems = () => [...document.querySelectorAll(drawItem)]
-  const lang = location.pathname.slice(1, 3)
-  const label = DRAW_LABELS[lang]?.[drawName].toLowerCase()
+  const label = (await getDrawLabel(drawName)).toLowerCase()
 
   if (!getItems().length) await findAndClick(drawButton)
 
   getItems().find(item => item.textContent.trim().toLowerCase() === label)?.click()
 
   await findAndClick(drawButton)
+}
+
+/**
+ * Nombre de una herramienta en el idioma de la página. Quotex no las identifica de otra forma.
+ * @param {string} drawName
+ */
+async function getDrawLabel (drawName) {
+  const englishName = DRAW_NAMES[drawName]
+  const lang = location.pathname.match(/^\/([a-z]{2})\//)?.[1]
+  if (!lang || lang === 'en') return englishName
+
+  try {
+    // Es el mismo archivo que ya descarga la página, así que suele venir de la caché
+    const response = await fetch(`/translate/${lang}.json`)
+    return findDictionary(await response.json(), englishName)?.[englishName] ?? englishName
+  } catch {
+    return englishName
+  }
+}
+
+/**
+ * Busca, a cualquier profundidad, el objeto que contiene una traducción.
+ * @param {Record<string, any>} node
+ * @param {string} key
+ * @returns {Record<string, string> | undefined}
+ */
+function findDictionary (node, key) {
+  if (typeof node[key] === 'string') return node
+
+  for (const child of Object.values(node)) {
+    const dictionary = child && typeof child === 'object' && findDictionary(child, key)
+    if (dictionary) return dictionary
+  }
 }

@@ -10,7 +10,7 @@ function keydownEvent (ev) {
  * @param {KeyboardEvent} ev
  */
 function isIndexKey ({ key }) {
-  return key !== '0' && !isNaN(+key)
+  return /^[1-9]$/.test(key)
 }
 
 /**

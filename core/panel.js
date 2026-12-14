@@ -41,7 +41,7 @@ function createPanel () {
     <div class="header-footer-bt">
       <div id="activeFeaturesCount" class="feature-count-bt">${getActiveFeaturesText()}</div>
       <button id="toggleCompactMode" class="compact-btn-bt">
-        ${compactMode ? 'Expandir' : 'Compactar'}
+        ${getCompactButtonText()}
       </button>
     </div>
     <section class="container-bt">
@@ -95,7 +95,16 @@ function updatePanelFeature (featureName, state) {
  */
 function setCompactMode (newState) {
   compactMode = newState
-  getPanel()?.classList.toggle('compact-bt', newState)
+
+  const panel = getPanel()
+  if (!panel) return
+
+  panel.classList.toggle('compact-bt', newState)
+  panel.querySelector('#toggleCompactMode').textContent = getCompactButtonText()
+}
+
+function getCompactButtonText () {
+  return compactMode ? 'Expandir' : 'Compactar'
 }
 
 /**
@@ -125,7 +134,6 @@ function clickEvent (ev) {
 
   if (target.id === 'toggleCompactMode') {
     setCompactMode(!compactMode)
-    target.textContent = compactMode ? 'Expandir' : 'Compactar'
     saveSettings(activeBroker.id, { compactMode })
   }
 

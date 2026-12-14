@@ -65,10 +65,8 @@ body{
   padding:20px;
   width: auto;
   height: auto;
-  animation: background-color .5s, visibility 4s;
 
-
-  .hiden {
+  &.hiden {
     visibility: hidden;
   }
 }
@@ -85,9 +83,32 @@ body{
   }
 }
 
-.broker-name {
+.broker-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-block: 14px 6px;
+}
+
+.broker-tab {
+  cursor: pointer;
+  padding: 7px 14px;
+  background-color: transparent;
+  color: var(--text-color);
+  border: 1px solid var(--border);
+  border-radius: 16px;
   font-size: 13px;
-  color: var(--secondary-text);
+  transition: background-color .15s ease;
+
+  &:hover {
+    background-color: var(--hover);
+  }
+
+  &[aria-pressed="true"] {
+    background-color: var(--bg-secondary);
+    border-color: var(--green);
+    font-weight: bold;
+  }
 }
 
 .header-footer {

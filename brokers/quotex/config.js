@@ -24,7 +24,7 @@ registerBroker({
     },
     keyboardShortcuts: {
       name: '⌨️ Atajos de teclado para activos',
-      description: `Permite cambiar entre los activos abiertos usando atajos de teclado. Usa <b>Ctrl + ➡️</b> para navegar a la derecha y <b>Ctrl + ⬅️</b> para navegar a la izquierda o puedes usar <b>Ctr + num</b>.`,
+      description: `Permite cambiar entre los activos abiertos usando atajos de teclado. Usa <b>Ctrl + ➡️</b> para navegar a la derecha y <b>Ctrl + ⬅️</b> para navegar a la izquierda o puedes usar <b>Ctrl + número</b>.`,
       inDevelopment: false
     },
     superCleanMode: {

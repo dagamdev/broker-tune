@@ -1,5 +1,7 @@
 'use strict'
 
+const LAST_BROKER_KEY = 'popup.lastBroker'
+
 /** @type {Broker} */
 let broker
 
@@ -14,29 +16,43 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('title').textContent = name
   document.getElementById('version').textContent = 'v' + version
 
-  broker = await getActiveTabBroker()
-  document.getElementById('broker').textContent = broker.name
-
-  const settings = await loadSettings(broker.id)
-  featureStates = Object.fromEntries(Object.keys(broker.features).map(key => [key, Boolean(settings.featureStates[key])]))
-  theme = settings.theme ?? broker.defaultTheme
-  compactMode = settings.compactMode
-
-  updatePopupTheme()
-  updateCompactMode()
-  updateActiveFeaturesCount()
-
-  document.querySelector('.container').innerHTML = Object.keys(broker.features).map(createFeature).join('')
+  await showBroker(await getInitialBroker())
   document.body.classList.remove('hiden')
 })
 
 /**
- * Broker de la pestaña abierta o, si no es la de ningún broker, Quotex.
+ * Broker de la pestaña abierta o, si no es la de ninguno, el último que se usó en el popup.
  */
-async function getActiveTabBroker () {
+async function getInitialBroker () {
   const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+  // Sin el permiso tabs, la URL solo está disponible en las páginas de los brokers
+  const tabBroker = tab?.url && getBrokerByHostname(new URL(tab.url).hostname)
+  if (tabBroker) return tabBroker
 
-  return (tab?.url && getBrokerByHostname(new URL(tab.url).hostname)) || BROKERS.quotex
+  const { [LAST_BROKER_KEY]: lastBrokerId } = await chrome.storage.local.get(LAST_BROKER_KEY)
+
+  return BROKERS[lastBrokerId] ?? BROKERS.quotex
+}
+
+/**
+ * @param {Broker} newBroker
+ */
+async function showBroker (newBroker) {
+  const settings = await loadSettings(newBroker.id)
+  const oldTheme = theme
+
+  broker = newBroker
+  featureStates = Object.fromEntries(Object.keys(broker.features).map(key => [key, Boolean(settings.featureStates[key])]))
+  theme = settings.theme ?? broker.defaultTheme
+  compactMode = settings.compactMode
+
+  if (oldTheme) document.body.classList.remove(oldTheme)
+  updatePopupTheme()
+  updateCompactMode()
+  updateActiveFeaturesCount()
+
+  document.querySelector('.broker-tabs').innerHTML = Object.values(BROKERS).map(createBrokerTab).join('')
+  document.querySelector('.container').innerHTML = Object.keys(broker.features).map(createFeature).join('')
 }
 
 document.addEventListener('change', ({ target }) => {
@@ -54,6 +70,13 @@ document.addEventListener('change', ({ target }) => {
 })
 
 document.addEventListener('click', ({ target }) => {
+  const { brokerId } = target.dataset
+
+  if (brokerId && brokerId !== broker.id) {
+    showBroker(BROKERS[brokerId])
+    chrome.storage.local.set({ [LAST_BROKER_KEY]: brokerId })
+  }
+
   if (target.id !== 'toggleCompactMode') return
 
   compactMode = !compactMode
@@ -63,6 +86,13 @@ document.addEventListener('click', ({ target }) => {
     sendToBrokerTabs({ type: 'UPDATE_COMPACTMODE', newState: compactMode })
   })
 })
+
+/**
+ * @param {Broker} tabBroker
+ */
+function createBrokerTab ({ id, name }) {
+  return `<button class="broker-tab" data-broker-id="${id}" aria-pressed="${id === broker.id}">${name}</button>`
+}
 
 /**
  * @param {string} featureName

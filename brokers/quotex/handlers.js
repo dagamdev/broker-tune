@@ -46,8 +46,7 @@ extendBroker('quotex', {
       if (newState) {
         createContextMenu()
       } else {
-        // TODO(fase 6): debería quitar el menú y no las notificaciones. Se mantiene como en la 2.10.13.
-        removeNotificationsContainer()
+        getContextMenu()?.remove()
       }
     }
   }
