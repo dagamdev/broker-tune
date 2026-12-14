@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "BrokerTune",
   "version": "3.0.0",
-  "description": "Mejora la interfaz de Quotex y Pocket Option: modos limpios, tema oscuro profundo, atajos de teclado y más.",
+  "description": "Mejora la interfaz de Quotex y Pocket Option: vistas limpias, tema oscuro profundo, atajos de teclado y más.",
   "permissions": [
     "scripting",
     "storage"
@@ -28,6 +28,7 @@
         "https://qxbroker.com/*"
       ],
       "css": [
+        "ui/styles.css",
         "core/panel.css",
         "core/notifications.css",
         "brokers/quotex/styles.css"
@@ -39,6 +40,9 @@
         "brokers/quotex/handlers.js",
         "brokers/quotex/page-events.js",
         "brokers/quotex/context-menu.js",
+        "ui/icons.js",
+        "ui/tooltip.js",
+        "ui/controls.js",
         "core/storage.js",
         "core/state.js",
         "core/dom.js",
@@ -57,6 +61,7 @@
         "https://pocketoption.com/*"
       ],
       "css": [
+        "ui/styles.css",
         "core/panel.css",
         "core/notifications.css",
         "brokers/pocket-option/styles.css"
@@ -66,6 +71,9 @@
         "brokers/pocket-option/config.js",
         "brokers/pocket-option/selectors.js",
         "brokers/pocket-option/handlers.js",
+        "ui/icons.js",
+        "ui/tooltip.js",
+        "ui/controls.js",
         "core/storage.js",
         "core/state.js",
         "core/dom.js",

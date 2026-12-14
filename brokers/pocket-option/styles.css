@@ -108,39 +108,11 @@
   background-blend-mode: multiply;
 }
 
-/* Colores del panel de la extensión según el tema de Pocket Option */
-.theme-light {
-  --bg-color-bt: #d4d4d4;
-  --bg-secondary-bt: #fafafa;
-  --secondary-text-bt: #616161;
-  --hover-bt: #e4e4e4;
-  --border-bt: #4d4d4d;
-  --text-color-bt: #353a4d;
-}
-
-.theme-dark-blue {
-  --bg-color-bt: #1e2131;
-  --bg-secondary-bt: #262c41;
-  --secondary-text-bt: #8ea5c0;
-  --hover-bt: #262b3d;
-  --border-bt: rgba(96, 125, 139, .2);
-  --text-color-bt: #fff;
-}
-
 /* Deja libre la barra derecha de Pocket Option */
-.toggle-modal-bt {
+.bt-ui.bt-panel-toggle, .bt-ui.bt-panel {
   right: 90px;
-  transition: right .4s ease;
-
-  &.show-bt {
-    display: flex;
-  }
 }
 
-.superCleanMode .toggle-modal-bt {
-  right: 20px;
-}
-
-.modal-panel-bt {
-  z-index: 9999;
+.superCleanMode :is(.bt-panel-toggle, .bt-panel) {
+  right: 24px;
 }

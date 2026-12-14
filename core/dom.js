@@ -37,7 +37,3 @@ async function findAndClick (query, attempts, index) {
 function matchOrFind (node, query) {
   return node.matches(query) ? node : node.querySelector(query)
 }
-
-function isFullscreen () {
-  return Math.round(window.innerHeight * window.devicePixelRatio) >= screen.height
-}

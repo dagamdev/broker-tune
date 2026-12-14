@@ -6,7 +6,6 @@ const LEGACY_BROKER_ID = 'quotex'
  * @typedef {Object} BrokerSettings
  * @property {Record<string, boolean>} featureStates
  * @property {string} [theme]
- * @property {boolean} compactMode Común a todos los brokers
  */
 
 /**
@@ -16,8 +15,7 @@ const LEGACY_BROKER_ID = 'quotex'
 function getStorageKeys (brokerId) {
   return {
     featureStates: `${brokerId}.featureStates`,
-    theme: `${brokerId}.theme`,
-    compactMode: 'compactMode'
+    theme: `${brokerId}.theme`
   }
 }
 
@@ -32,8 +30,7 @@ async function loadSettings (brokerId) {
 
   return {
     featureStates: data[keys.featureStates] ?? legacy.featureStates ?? {},
-    theme: data[keys.theme] ?? legacy.theme,
-    compactMode: Boolean(data.compactMode)
+    theme: data[keys.theme] ?? legacy.theme
   }
 }
 

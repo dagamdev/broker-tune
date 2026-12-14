@@ -1,11 +1,14 @@
-// Nombre en inglés de cada herramienta de dibujo, que es también su clave en los archivos de idioma de Quotex
-const DRAW_NAMES = {
-  horizontalLine: 'Horizontal line',
-  verticalLine: 'Vertical line',
-  trendLine: 'Trend Line',
-  ray: 'Ray',
-  fibonacciRetracement: 'Fibonacci Retracement'
-}
+/**
+ * Herramientas de dibujo del menú. `quotexName` es su nombre en inglés, que es también su clave en los archivos de
+ * idioma de Quotex.
+ */
+const DRAW_TOOLS = [
+  { icon: 'horizontalLine', name: 'Línea horizontal', quotexName: 'Horizontal line' },
+  { icon: 'verticalLine', name: 'Línea vertical', quotexName: 'Vertical line' },
+  { icon: 'trendLine', name: 'Línea de tendencia', quotexName: 'Trend Line' },
+  { icon: 'ray', name: 'Rayo', quotexName: 'Ray' },
+  { icon: 'fibonacci', name: 'Retroceso de Fibonacci', quotexName: 'Fibonacci Retracement' }
+]
 
 extendBroker('quotex', {
   onContextMenu (ev) {
@@ -17,14 +20,16 @@ extendBroker('quotex', {
 
   onClick ({ target }) {
     const menu = getContextMenu()
-    const isSettings = target.id === 'setting-menu'
-    const { draw } = target.dataset
+    if (!menu) return
+
+    const option = menu.contains(target) ? target.closest('button') : null
 
     // Se cierra al hacer clic fuera o al elegir una opción
-    if (menu && (isSettings || draw || !menu.contains(target))) menu.classList.remove('show')
+    if (option || !menu.contains(target)) menu.classList.remove('show')
+    if (!option) return
 
-    if (isSettings) toggleQuotexSettings(2)
-    if (draw) selectDrawTool(draw)
+    if (option.dataset.draw) selectDrawTool(option.dataset.draw)
+    else toggleQuotexSettings(2)
   }
 })
 
@@ -35,16 +40,14 @@ function getContextMenu () {
 function createContextMenu () {
   const menu = document.createElement('div')
   menu.id = 'bt-context-menu'
+  menu.className = 'bt-ui'
   menu.innerHTML = `
-    <div class="items">
-      <button data-draw="horizontalLine">Línea horizontal</button>
-      <button data-draw="verticalLine">Línea vertical</button>
-      <button data-draw="trendLine">Línea de tendencia</button>
-      <button data-draw="ray">Rayo</button>
-      <button data-draw="fibonacciRetracement">Retroceso de Fibonacci</button>
-      <hr>
-      <button id="setting-menu">⚙️ Configuración</button>
-    </div>
+    <div class="bt-group-title">Dibujar</div>
+    ${DRAW_TOOLS.map(({ icon, name, quotexName }) => (
+      `<button type="button" data-draw="${quotexName}">${createIcon(icon)}${name}</button>`
+    )).join('')}
+    <hr>
+    <button type="button">${createIcon('sliders')}Ajustes de Quotex</button>
   `
   document.body.appendChild(menu)
 }
@@ -58,6 +61,7 @@ function showContextMenu (x, y) {
   const menu = getContextMenu()
   if (!menu) return
 
+  menu.dataset.theme = getUiTheme()
   menu.classList.add('show')
 
   if (x + menu.offsetWidth > window.innerWidth) x -= menu.offsetWidth
@@ -69,12 +73,12 @@ function showContextMenu (x, y) {
 
 /**
  * Elige una herramienta de dibujo y cierra el menú de dibujos de Quotex.
- * @param {string} drawName
+ * @param {string} quotexName
  */
-async function selectDrawTool (drawName) {
+async function selectDrawTool (quotexName) {
   const { drawButton, drawItem } = selectors.advancedContextMenu
   const getItems = () => [...document.querySelectorAll(drawItem)]
-  const label = (await getDrawLabel(drawName)).toLowerCase()
+  const label = (await getDrawLabel(quotexName)).toLowerCase()
 
   if (!getItems().length) await findAndClick(drawButton)
 
@@ -85,10 +89,9 @@ async function selectDrawTool (drawName) {
 
 /**
  * Nombre de una herramienta en el idioma de la página. Quotex no las identifica de otra forma.
- * @param {string} drawName
+ * @param {string} englishName
  */
-async function getDrawLabel (drawName) {
-  const englishName = DRAW_NAMES[drawName]
+async function getDrawLabel (englishName) {
   const lang = location.pathname.match(/^\/([a-z]{2})\//)?.[1]
   if (!lang || lang === 'en') return englishName
 

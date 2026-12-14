@@ -11,3 +11,10 @@ function updateBrokerTheme (className) {
   theme = newTheme
   saveSettings(activeBroker.id, { theme })
 }
+
+/**
+ * Tema de la interfaz de la extensión dentro de la página.
+ */
+function getUiTheme () {
+  return theme === 'light' && !featureStates.deepDarkMode ? 'light' : 'dark'
+}

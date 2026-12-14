@@ -2,7 +2,6 @@ async function initialize () {
   const settings = await loadSettings(activeBroker.id)
 
   featureStates = getKnownFeatureStates(settings)
-  compactMode = settings.compactMode
   if (settings.theme) theme = settings.theme
 
   featureKeys.forEach(featureKey => {
@@ -24,7 +23,6 @@ async function syncSettings () {
   const settings = await loadSettings(activeBroker.id)
   const newStates = getKnownFeatureStates(settings)
 
-  setCompactMode(settings.compactMode)
   if (settings.theme) theme = settings.theme
 
   featureKeys.forEach(featureKey => toggleFeature(featureKey, newStates[featureKey]))
@@ -39,6 +37,13 @@ function getKnownFeatureStates (settings) {
 }
 
 /**
+ * @param {Record<string, boolean>} changes
+ */
+function toggleFeatures (changes) {
+  Object.entries(changes).forEach(([featureName, newState]) => toggleFeature(featureName, newState))
+}
+
+/**
  * @param {string} featureName
  * @param {boolean} newState
  */
@@ -50,7 +55,7 @@ function toggleFeature (featureName, newState) {
   featureStates[featureName] = newState
   handlers[featureName]?.(newState, oldState)
 
-  updatePanelFeature(featureName, newState)
+  renderPanel()
 }
 
 /**

@@ -10,4 +10,4 @@ const featureKeys = Object.keys(features)
 /** @type {Record<string, boolean>} */
 let featureStates = Object.fromEntries(featureKeys.map(key => [key, false]))
 
-let theme = activeBroker.defaultTheme, loadedPage = false, compactMode = false
+let theme = activeBroker.defaultTheme, loadedPage = false

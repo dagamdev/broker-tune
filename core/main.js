@@ -20,9 +20,8 @@ document.addEventListener('visibilitychange', () => {
   if (document.visibilityState === 'visible') syncSettings()
 }, { signal })
 
-window.addEventListener('resize', resizeEvent, { signal })
+fullscreenQuery.addEventListener('change', updatePanelVisibility, { signal })
 document.addEventListener('click', clickEvent, { signal })
-document.addEventListener('change', changeEvent, { signal })
 
 if (activeBroker.onContextMenu) {
   document.addEventListener('contextmenu', activeBroker.onContextMenu, { signal })
@@ -30,12 +29,12 @@ if (activeBroker.onContextMenu) {
 
 // Cambios hechos desde el popup
 chrome.runtime.onMessage.addListener((msg) => {
-  if (msg.type === 'UPDATE_FEATURE') toggleFeature(msg.featureName, msg.newState)
-  if (msg.type === 'UPDATE_COMPACTMODE') setCompactMode(msg.newState)
+  if (msg.type === 'UPDATE_FEATURES') toggleFeatures(msg.changes)
 })
 
 function start () {
-  initialize()
+  // Al recargar en pantalla completa no hay ningún cambio que avise
+  initialize().then(updatePanelVisibility)
   startObservers(signal)
   document.addEventListener('keydown', keydownEvent, { signal })
 }
@@ -47,6 +46,6 @@ function stop () {
   stopController.abort()
   featureStates = {}
   document.body.classList.remove(...featureKeys)
-  document.querySelectorAll('.toggle-modal-bt, .modal-panel-bt, .bt-notifications-container, #bt-context-menu')
-    .forEach(element => element.remove())
+  removePanel()
+  document.querySelectorAll('.bt-notifications-container, #bt-context-menu').forEach(element => element.remove())
 }

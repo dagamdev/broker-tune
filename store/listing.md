@@ -17,9 +17,9 @@ El paquete no incluye `.git` ni esta carpeta. Antes de cada publicación hay que
 > BrokerTune mejora la interfaz de Quotex y Pocket Option para que te concentres en el gráfico. Activa solo las funciones que necesites: cada broker guarda sus propios ajustes.
 >
 > EN LOS DOS BROKERS
-> • Modo interfaz limpia: oculta la barra lateral y el sentimiento del mercado.
-> • Modo super limpio: deja solo el gráfico y los activos abiertos. Ideal para análisis o backtesting visual.
-> • Modo oscuro profundo: un tema más oscuro que el del broker.
+> • Vista Limpia: oculta la barra lateral y el sentimiento del mercado. Puedes seguir operando.
+> • Vista Solo gráfico: deja solo el gráfico y los activos abiertos. Ideal para análisis o backtesting.
+> • Oscuro profundo: un tema más oscuro que el del broker.
 > • Ocultar el sentimiento del mercado.
 > • Atajos de teclado para cambiar de activo y de temporalidad.
 >
@@ -28,7 +28,7 @@ El paquete no incluye `.git` ni esta carpeta. Antes de cada publicación hay que
 > • Bloqueo de compra y venta en los últimos 30 segundos de la vela de 1 minuto.
 > • Aviso cuando cambia el payout del activo abierto.
 > • Abrir el activo desde las notificaciones de precio.
-> • Menú contextual con herramientas de dibujo.
+> • Menú de clic derecho con herramientas de dibujo.
 >
 > PRIVACIDAD
 > BrokerTune no recopila ni envía datos. Tus ajustes se guardan solo en tu navegador.
@@ -40,6 +40,7 @@ El paquete no incluye `.git` ni esta carpeta. Antes de cada publicación hay que
 > Quotex tools ahora es BrokerTune.
 > • Funciona en quotex.com, el nuevo dominio de Quotex.
 > • Compatible con Pocket Option.
+> • Nuevo popup: más pequeño, con las funciones agrupadas y las teclas a la vista.
 > • Se conservan los ajustes que ya tenías.
 > • Chrome puede pedirte que aceptes el acceso a los nuevos sitios.
 

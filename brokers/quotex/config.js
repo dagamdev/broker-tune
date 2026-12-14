@@ -7,60 +7,76 @@ registerBroker({
   defaultTheme: 'black',
   features: {
     cleanInterface: {
-      name: '🧹 Modo interfaz limpia',
-      description: 'Oculta algunos paneles y elementos del broker para dejar el gráfico más limpio.',
-      inDevelopment: false,
+      group: 'view',
+      name: 'Limpia',
+      description: 'Oculta la barra lateral y el sentimiento del mercado. Puedes seguir operando.',
       requireClass: true
-    },
-    expirationByCandle: {
-      name: '⏱️ Expiración al cierre de vela',
-      description: 'Ajusta automáticamente el tiempo de expiración a finalización de vela en 1m.',
-      inDevelopment: false
-    },
-    blockLast30sOfCandle: {
-      name: '🔒 Bloqueo en últimos 30s de vela',
-      description: 'Deshabilita los botones de compra y venta durante los últimos 30 segundos de la vela actual para evitar operar en la siguiente vela, solo temporalidad de 1m.',
-      inDevelopment: false
-    },
-    keyboardShortcuts: {
-      name: '⌨️ Atajos de teclado para activos',
-      description: `Permite cambiar entre los activos abiertos usando atajos de teclado. Usa <b>Ctrl + ➡️</b> para navegar a la derecha y <b>Ctrl + ⬅️</b> para navegar a la izquierda o puedes usar <b>Ctrl + número</b>.`,
-      inDevelopment: false
     },
     superCleanMode: {
-      name: '🧪 Modo super limpio (Backtesting)',
-      description: 'Oculta casi todos los paneles del broker dejando solo el gráfico y los activos abiertos. Ideal para análisis o backtesting visual.',
-      inDevelopment: false,
-      requireClass: true
-    },
-    priceNotificationNavigation: {
-      name: '🔔 Navegar desde notificaciones',
-      description: 'Permite hacer clic en las notificaciones de precio para abrir automáticamente el activo donde se generó la alerta.',
-      inDevelopment: false,
+      group: 'view',
+      name: 'Solo gráfico',
+      description: 'Deja solo el gráfico y los activos abiertos. Ideal para análisis o backtesting.',
       requireClass: true
     },
     deepDarkMode: {
-      name: '🌙 Modo oscuro profundo',
-      description: 'Aplica un tema aún más oscuro al broker para reducir el brillo y mejorar la concentración durante el trading.',
-      inDevelopment: false,
+      group: 'look',
+      name: 'Oscuro profundo',
+      icon: 'moon',
+      description: 'Un tema más oscuro que el del broker, para descansar la vista.',
       requireClass: true
     },
     hideMarketSentiment: {
-      name: "📉 Ocultar sentimiento del mercado",
-      description: "Oculta la barra vertical que muestra el porcentaje de traders en cada dirección.",
+      group: 'look',
+      name: 'Ocultar sentimiento',
+      icon: 'sentiment',
+      description: 'Oculta la barra con el porcentaje de traders en cada dirección.',
+      includedInViews: true,
       requireClass: true
     },
-    timeframeHotkeys: {
-      name: '⏳ Atajos para temporalidades',
-      description: 'Permite cambiar la temporalidad del gráfico usando atajos de teclado. Usa <b>Alt + 1</b> para ir a 5s <b>Alt + 2</b> para 10s, etc.'
+    keyboardShortcuts: {
+      group: 'shortcuts',
+      name: 'Cambiar de activo',
+      icon: 'swap',
+      keys: 'Ctrl  1–9  ← →',
+      description: 'Ctrl + número abre ese activo. Ctrl + flechas pasa al anterior o al siguiente.'
     },
-    payoutChangeAlerts: {
-      name: '⚠️ Cambio de payout',
-      description: 'Notifica cuando el porcentaje de pago del activo cambia, permitiendo aprovechar mejores condiciones de trading.'
+    timeframeHotkeys: {
+      group: 'shortcuts',
+      name: 'Cambiar temporalidad',
+      icon: 'clock',
+      keys: 'Alt  1–9',
+      description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente.'
     },
     advancedContextMenu: {
-      name: '🖱️ Menú contextual avanzado',
-      description: 'Reemplaza el menú clic derecho del gráfico por uno personalizado con herramientas y accesos rápidos.'
+      group: 'shortcuts',
+      name: 'Menú de clic derecho',
+      icon: 'pointer',
+      description: 'El clic derecho en el gráfico abre herramientas de dibujo y los ajustes de Quotex.'
     },
+    expirationByCandle: {
+      group: 'trading',
+      name: 'Expirar al cierre de vela',
+      icon: 'hourglass',
+      description: 'La operación termina cuando cierra la vela de 1 minuto.'
+    },
+    blockLast30sOfCandle: {
+      group: 'trading',
+      name: 'Bloquear últimos 30 s',
+      icon: 'lock',
+      description: 'Desactiva comprar y vender en los últimos 30 segundos de la vela de 1 minuto, para no operar en la siguiente.'
+    },
+    payoutChangeAlerts: {
+      group: 'trading',
+      name: 'Avisar cambio de payout',
+      icon: 'percent',
+      description: 'Te avisa cuando sube o baja el porcentaje de pago del activo abierto.'
+    },
+    priceNotificationNavigation: {
+      group: 'trading',
+      name: 'Abrir activo desde avisos',
+      icon: 'bell',
+      description: 'Haz clic en una notificación de precio para abrir su activo.',
+      requireClass: true
+    }
   }
 })

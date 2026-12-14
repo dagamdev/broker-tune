@@ -4,31 +4,36 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>BrokerTune</title>
-  <script src="../core/storage.js"></script>
-  <script src="../brokers/registry.js"></script>
-  <script src="../brokers/quotex/config.js"></script>
-  <script src="../brokers/pocket-option/config.js"></script>
-  <script src="./index.js"></script>
+  <link rel="stylesheet" href="../ui/styles.css">
   <link rel="stylesheet" href="./styles.css">
+  <script src="../core/storage.js" defer></script>
+  <script src="../brokers/registry.js" defer></script>
+  <script src="../brokers/quotex/config.js" defer></script>
+  <script src="../brokers/pocket-option/config.js" defer></script>
+  <script src="../ui/icons.js" defer></script>
+  <script src="../ui/tooltip.js" defer></script>
+  <script src="../ui/controls.js" defer></script>
+  <script src="./index.js" defer></script>
 </head>
-<body class="hiden">
-  <header class="header">
-    <div class="title-div">
-      <img src="../icons/icon.svg" alt="Logo" width="40" height="40">
-      <h1 id="title">BrokerTune</h1>
-    </div>
-    <div class="broker-tabs"></div>
-    <div class="header-footer">
-      <div id="activeFeaturesCount" class="feature-count"></div>
-      <button id="toggleCompactMode" class="compact-btn">
-        Compactar
-      </button>
-    </div>
-  </header>
+<body class="bt-ui">
+  <main id="settings" hidden>
+    <header class="bt-header">
+      <img src="../icons/icon.svg" alt="" width="26" height="26">
+      <h1 class="bt-title">BrokerTune</h1>
+      <span class="bt-version" id="version"></span>
+    </header>
+    <div id="brokers"></div>
+    <div id="controls"></div>
+  </main>
 
-  <section class="container">
-  </section>
-
-  <footer><span id="version">v1.0.0</span> • by Dagamdev</footer>
+  <main id="rename" class="rename" hidden>
+    <img src="../icons/icon.svg" alt="" width="52" height="52">
+    <div>
+      <h1>Quotex tools ahora es BrokerTune</h1>
+      <p>Es la misma extensión, con otro nombre. Tus ajustes siguen como los dejaste.</p>
+    </div>
+    <ul></ul>
+    <button type="button" id="closeRename" class="primary">Entendido</button>
+  </main>
 </body>
 </html>

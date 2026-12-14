@@ -2,123 +2,81 @@
  * Panel de ajustes dentro de la página. Solo se ve en pantalla completa, donde no se puede abrir el popup.
  */
 
-const SETTINGS_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings-icon lucide-settings"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>'
+// Vale para F11 y para el botón de pantalla completa del broker. No se compara con screen.height porque Brave lo falsea
+// para evitar el rastreo.
+const fullscreenQuery = window.matchMedia('(display-mode: fullscreen)')
 
-function getPanel () {
-  return document.querySelector('.modal-panel-bt')
-}
+/** @type {{ root: HTMLElement, toggle: HTMLButtonElement, controls: ReturnType<typeof createControls> } | undefined} */
+let panel
 
-function getPanelToggle () {
-  return document.querySelector('.toggle-modal-bt')
-}
+function updatePanelVisibility () {
+  // Los iframes de la página también están en pantalla completa, pero el panel solo va en la principal
+  if (window !== window.top) return
 
-function getActiveFeaturesText () {
-  const active = Object.values(featureStates).filter(Boolean).length
-
-  return `${active} / ${featureKeys.length} funciones activas`
-}
-
-function resizeEvent () {
-  if (!isFullscreen()) {
-    getPanelToggle()?.classList.remove('show-bt')
-    getPanel()?.classList.remove('show-bt')
-    return
+  if (fullscreenQuery.matches) {
+    panel ??= createPanel()
+    renderPanel()
+    panel.toggle.parentElement.hidden = false
+  } else if (panel) {
+    panel.toggle.parentElement.hidden = true
+    setPanelOpen(false)
   }
-
-  if (!getPanel()) createPanel()
-  getPanelToggle().classList.add('show-bt')
 }
 
 function createPanel () {
-  const toggle = document.createElement('div')
-  toggle.className = 'toggle-modal-bt'
-  toggle.innerHTML = SETTINGS_ICON
-
-  const panel = document.createElement('div')
-  panel.className = 'modal-panel-bt'
-  panel.classList.toggle('compact-bt', compactMode)
-  panel.innerHTML = `
-    <div class="header-footer-bt">
-      <div id="activeFeaturesCount" class="feature-count-bt">${getActiveFeaturesText()}</div>
-      <button id="toggleCompactMode" class="compact-btn-bt">
-        ${getCompactButtonText()}
-      </button>
+  const root = document.createElement('div')
+  root.className = 'bt-ui bt-panel'
+  root.hidden = true
+  root.innerHTML = `
+    <div class="bt-header">
+      ${createLogo(26)}
+      <div class="bt-title">BrokerTune</div>
+      <span class="bt-version">${activeBroker.name}</span>
     </div>
-    <section class="container-bt">
-      ${featureKeys.map(createPanelFeature).join('')}
-    </section>
   `
 
-  toggle.onclick = (ev) => {
-    panel.classList.toggle('show-bt')
-    ev.stopPropagation()
-  }
+  const controls = createControls(activeBroker, async (changes) => {
+    // toggleFeature necesita conocer el estado anterior, por eso featureStates se actualiza después de guardar
+    await saveSettings(activeBroker.id, { featureStates: { ...featureStates, ...changes } })
+    toggleFeatures(changes)
+  })
+  root.append(controls.element)
+  attachTooltip(root)
 
-  document.body.append(toggle, panel)
+  const toggleContainer = document.createElement('div')
+  toggleContainer.className = 'bt-ui bt-panel-toggle'
+  toggleContainer.innerHTML = `<button type="button" aria-label="BrokerTune">${createLogo(26)}</button>`
+
+  const toggle = toggleContainer.firstElementChild
+  toggle.addEventListener('click', () => setPanelOpen(root.hidden))
+
+  document.body.append(root, toggleContainer)
+
+  return { root, toggle, controls }
 }
 
 /**
- * @param {string} featureName
+ * @param {boolean} open
  */
-function createPanelFeature (featureName) {
-  const { name, description, inDevelopment } = features[featureName]
-
-  return `<article class="feature-bt${inDevelopment ? ' disabled-bt' : ''}"${inDevelopment ? ' title="En desarrollo"' : ''}>
-    <div class="feature-info-bt">
-      <div class="feature-title-bt">${name}</div>
-      <div class="feature-desc-bt">
-        ${description}
-      </div>
-    </div>
-
-    <label class="switch-bt">
-      <input type="checkbox" id="${featureName}"${featureStates[featureName] ? ' checked="true"' : ''}>
-      <span class="slider-bt"></span>
-    </label>
-  </article>`
+function setPanelOpen (open) {
+  panel.root.hidden = !open
+  panel.toggle.setAttribute('aria-expanded', open)
 }
 
 /**
- * @param {string} featureName
- * @param {boolean} state
+ * Refleja en el panel el estado actual, si ya se ha creado.
  */
-function updatePanelFeature (featureName, state) {
-  const featureInput = document.getElementById(featureName)
-  if (featureInput) featureInput.checked = state
-
-  const featuresCount = document.getElementById('activeFeaturesCount')
-  if (featuresCount) featuresCount.textContent = getActiveFeaturesText()
-}
-
-/**
- * @param {boolean} newState
- */
-function setCompactMode (newState) {
-  compactMode = newState
-
-  const panel = getPanel()
+function renderPanel () {
   if (!panel) return
 
-  panel.classList.toggle('compact-bt', newState)
-  panel.querySelector('#toggleCompactMode').textContent = getCompactButtonText()
+  panel.controls.render(featureStates)
+  panel.root.dataset.theme = panel.toggle.parentElement.dataset.theme = getUiTheme()
 }
 
-function getCompactButtonText () {
-  return compactMode ? 'Expandir' : 'Compactar'
-}
-
-/**
- * @param {Event} ev
- */
-function changeEvent ({ target }) {
-  if (!(target instanceof HTMLInputElement) || !featureKeys.includes(target.id)) return
-
-  const { id, checked } = target
-
-  // featureStates se actualiza en toggleFeature, que necesita conocer el estado anterior
-  saveSettings(activeBroker.id, { featureStates: { ...featureStates, [id]: checked } }).then(() => {
-    toggleFeature(id, checked)
-  })
+function removePanel () {
+  panel?.root.remove()
+  panel?.toggle.parentElement.remove()
+  panel = undefined
 }
 
 /**
@@ -126,16 +84,9 @@ function changeEvent ({ target }) {
  */
 function clickEvent (ev) {
   const { target } = ev
-  if (!(target instanceof HTMLElement)) return
 
-  // Cierra el panel al hacer clic fuera
-  const panel = getPanel()
-  if (panel && !panel.contains(target)) panel.classList.remove('show-bt')
+  // Cierra el panel al hacer clic fuera. Los clics que simula la extensión en los ajustes del broker no cuentan
+  if (ev.isTrusted && panel && !panel.root.contains(target) && !panel.toggle.contains(target)) setPanelOpen(false)
 
-  if (target.id === 'toggleCompactMode') {
-    setCompactMode(!compactMode)
-    saveSettings(activeBroker.id, { compactMode })
-  }
-
-  activeBroker.onClick?.(ev)
+  if (target instanceof Element) activeBroker.onClick?.(ev)
 }

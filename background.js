@@ -1,6 +1,9 @@
 // Chrome solo carga los content scripts en las páginas que se abren después de instalar la extensión
-chrome.runtime.onInstalled.addListener(({ reason }) => {
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   if (reason === 'install' || reason === 'update') activateOpenTabs()
+
+  // Quien tenía Quotex tools (hasta la 2.x) verá una vez en el popup el aviso del cambio de nombre
+  if (reason === 'update' && parseInt(previousVersion) < 3) chrome.storage.local.set({ 'popup.showRename': true })
 })
 
 /**

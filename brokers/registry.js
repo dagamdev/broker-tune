@@ -1,8 +1,11 @@
 /**
  * @typedef {Object} Feature
+ * @property {'view' | 'look' | 'shortcuts' | 'trading'} group Las del grupo `view` se excluyen entre sí, de menos a más.
  * @property {string} name
  * @property {string} description
- * @property {boolean} [inDevelopment]
+ * @property {string} [icon] Nombre en `ui/icons.js`. Las vistas no llevan icono.
+ * @property {string} [keys] Teclas que se muestran junto al nombre.
+ * @property {boolean} [includedInViews] Si es true, cualquier vista distinta de la normal ya hace lo mismo.
  * @property {boolean} [requireClass] Si es true, la clase con el nombre de la función se añade al body.
  */
 

@@ -1,24 +1,42 @@
 'use strict'
 
 const LAST_BROKER_KEY = 'popup.lastBroker'
+const SHOW_RENAME_KEY = 'popup.showRename'
 
-/** @type {Broker} */
-let broker
+const RENAME_NEWS = [
+  ['Funciona en quotex.com', 'El nuevo dominio de Quotex.'],
+  ['También en Pocket Option', 'Elige el broker arriba del popup.'],
+  ['Todo más ordenado', 'Las funciones, agrupadas y a la vista.']
+]
 
-/** @type {Record<string, boolean>} */
-let featureStates = {}
+const settingsView = document.getElementById('settings')
+const renameView = document.getElementById('rename')
+const brokerSegment = document.getElementById('brokers')
 
-let theme, compactMode = false
+init()
 
-document.addEventListener('DOMContentLoaded', async () => {
-  const { name, version } = chrome.runtime.getManifest()
-  document.title = name
-  document.getElementById('title').textContent = name
-  document.getElementById('version').textContent = 'v' + version
+async function init () {
+  document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`
+  brokerSegment.innerHTML = createSegment('Broker', Object.values(BROKERS), 'broker')
+  brokerSegment.addEventListener('click', ({ target }) => {
+    const { broker } = target.dataset
+    if (!broker) return
 
-  await showBroker(await getInitialBroker())
-  document.body.classList.remove('hiden')
-})
+    showBroker(BROKERS[broker])
+    chrome.storage.local.set({ [LAST_BROKER_KEY]: broker })
+  })
+  attachTooltip(document.body)
+
+  const [broker, { [SHOW_RENAME_KEY]: showRename }] = await Promise.all([
+    getInitialBroker(),
+    chrome.storage.local.get(SHOW_RENAME_KEY)
+  ])
+
+  await showBroker(broker)
+
+  if (showRename) showRenameNotice()
+  else settingsView.hidden = false
+}
 
 /**
  * Broker de la pestaña abierta o, si no es la de ninguno, el último que se usó en el popup.
@@ -35,110 +53,58 @@ async function getInitialBroker () {
 }
 
 /**
- * @param {Broker} newBroker
+ * @param {Broker} broker
  */
-async function showBroker (newBroker) {
-  const settings = await loadSettings(newBroker.id)
-  const oldTheme = theme
+async function showBroker (broker) {
+  const settings = await loadSettings(broker.id)
+  const theme = settings.theme ?? broker.defaultTheme
+  let featureStates = settings.featureStates
 
-  broker = newBroker
-  featureStates = Object.fromEntries(Object.keys(broker.features).map(key => [key, Boolean(settings.featureStates[key])]))
-  theme = settings.theme ?? broker.defaultTheme
-  compactMode = settings.compactMode
-
-  if (oldTheme) document.body.classList.remove(oldTheme)
-  updatePopupTheme()
-  updateCompactMode()
-  updateActiveFeaturesCount()
-
-  document.querySelector('.broker-tabs').innerHTML = Object.values(BROKERS).map(createBrokerTab).join('')
-  document.querySelector('.container').innerHTML = Object.keys(broker.features).map(createFeature).join('')
-}
-
-document.addEventListener('change', ({ target }) => {
-  if (!(target instanceof HTMLInputElement) || !(target.id in featureStates)) return
-
-  const { id, checked } = target
-  featureStates[id] = checked
-
-  if (id === 'deepDarkMode') updatePopupTheme()
-  updateActiveFeaturesCount()
-
-  saveSettings(broker.id, { featureStates }).then(() => {
-    sendToBrokerTabs({ type: 'UPDATE_FEATURE', featureName: id, newState: checked })
-  })
-})
-
-document.addEventListener('click', ({ target }) => {
-  const { brokerId } = target.dataset
-
-  if (brokerId && brokerId !== broker.id) {
-    showBroker(BROKERS[brokerId])
-    chrome.storage.local.set({ [LAST_BROKER_KEY]: brokerId })
+  const render = () => {
+    controls.render(featureStates)
+    document.body.dataset.theme = theme === 'light' && !featureStates.deepDarkMode ? 'light' : 'dark'
   }
 
-  if (target.id !== 'toggleCompactMode') return
+  const controls = createControls(broker, async (changes) => {
+    featureStates = { ...featureStates, ...changes }
+    render()
 
-  compactMode = !compactMode
-  updateCompactMode()
-
-  saveSettings(broker.id, { compactMode }).then(() => {
-    sendToBrokerTabs({ type: 'UPDATE_COMPACTMODE', newState: compactMode })
+    await saveSettings(broker.id, { featureStates })
+    sendToBrokerTabs(broker, { type: 'UPDATE_FEATURES', changes })
   })
-})
+
+  render()
+  document.getElementById('controls').replaceChildren(controls.element)
+  brokerSegment.querySelectorAll('[data-broker]').forEach(button => {
+    button.setAttribute('aria-pressed', button.dataset.broker === broker.id)
+  })
+}
 
 /**
- * @param {Broker} tabBroker
+ * Aviso del cambio de nombre para quien venía de Quotex tools. Sale hasta que se cierra con el botón.
  */
-function createBrokerTab ({ id, name }) {
-  return `<button class="broker-tab" data-broker-id="${id}" aria-pressed="${id === broker.id}">${name}</button>`
+function showRenameNotice () {
+  renameView.querySelector('ul').innerHTML = RENAME_NEWS.map(([title, description]) => (
+    `<li>${createIcon('check')}<div><strong>${title}</strong><small>${description}</small></div></li>`
+  )).join('')
+  renameView.hidden = false
+
+  document.getElementById('closeRename').addEventListener('click', () => {
+    chrome.storage.local.remove(SHOW_RENAME_KEY)
+    renameView.hidden = true
+    settingsView.hidden = false
+  })
 }
 
 /**
- * @param {string} featureName
- */
-function createFeature (featureName) {
-  const { name, description, inDevelopment } = broker.features[featureName]
-
-  return `<article class="feature${inDevelopment ? ' disabled' : ''}"${inDevelopment ? ' title="En desarrollo"' : ''}>
-    <div class="feature-info">
-      <div class="feature-title">${name}</div>
-      <div class="feature-desc">
-        ${description}
-      </div>
-    </div>
-
-    <label class="switch">
-      <input type="checkbox" id="${featureName}"${featureStates[featureName] ? ' checked="true"' : ''}>
-      <span class="slider"></span>
-    </label>
-  </article>`
-}
-
-function updatePopupTheme () {
-  document.body.classList.remove('deepDarkMode', theme)
-  document.body.classList.add(featureStates.deepDarkMode ? 'deepDarkMode' : theme)
-}
-
-function updateCompactMode () {
-  document.body.classList.toggle('compact', compactMode)
-  document.getElementById('toggleCompactMode').textContent = compactMode ? 'Expandir' : 'Compactar'
-}
-
-function updateActiveFeaturesCount () {
-  const active = Object.values(featureStates).filter(Boolean).length
-
-  document.getElementById('activeFeaturesCount').textContent = `${active} / ${Object.keys(broker.features).length} funciones activas`
-}
-
-/**
+ * @param {Broker} broker
  * @param {{ type: string } & Record<string, any>} message
  */
-function sendToBrokerTabs (message) {
-  chrome.tabs.query({ url: getBrokerTabPatterns(broker) }, (tabs) => {
-    tabs.forEach(tab => {
-      // Falla si la extensión no está activa en esa pestaña; no afecta a las demás
-      chrome.tabs.sendMessage(tab.id, message).catch(() => {})
-    })
+async function sendToBrokerTabs (broker, message) {
+  const tabs = await chrome.tabs.query({ url: getBrokerTabPatterns(broker) })
+
+  tabs.forEach(tab => {
+    // Falla si la extensión no está activa en esa pestaña; no afecta a las demás
+    chrome.tabs.sendMessage(tab.id, message).catch(() => {})
   })
 }

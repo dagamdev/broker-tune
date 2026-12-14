@@ -108,92 +108,53 @@
   }
 }
 
-/* Colores de Quotex para las notificaciones de la extensión */
-.bt-notifications-container {
-  --bt-notification-bg: var(--deal-list-bg);
-  --bt-notification-text: var(--trades-bg-title);
-}
-
-.dark .bt-notifications-container {
-  --bt-notification-bg: var(--page-bg-color-100);
-}
-
-/* Custom menu right click */
+/* Menú del clic derecho */
 #bt-context-menu {
+  position: absolute;
   z-index: 9999;
   display: none;
-  position: absolute;
+  width: 224px;
+  padding: 5px;
+  border: 1px solid var(--bt-border);
+  border-radius: 12px;
+  background: var(--bt-bg);
 
   &.show {
     display: block;
   }
 
-  .items { 
+  .bt-group-title {
+    margin: 0;
+    padding: 5px 9px 4px;
+  }
+
+  button {
     display: flex;
-    background-color: var(--bg-color-bt);
-    color: var(--text-color-bt);
-    flex-direction: column;
-    border-radius: 10px;
-    border: solid 1px var(--border-bt);
-    align-items: start;
-  }
-
-  button, .menu-item {
-    padding: 8px 12px;
+    align-items: center;
+    gap: 11px;
     width: 100%;
-    text-align: start;
-    cursor: pointer;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 7px;
+    text-align: left;
+
+    &:hover, &:focus-visible {
+      background: var(--bt-surface);
+
+      .bt-icon {
+        color: var(--bt-accent);
+      }
+    }
   }
 
-  button:hover, .menu-item:hover {
-    background-color: var(--hover-bt);
+  &[data-theme="light"] button:is(:hover, :focus-visible) .bt-icon {
+    color: var(--bt-up);
   }
 
   hr {
-    width: calc(100% - 24px);
-    background-color: var(--text-color-bt);
-    margin: 8px 12px;
-  }
-
-  .toggle-item {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 16px;
-  }
-
-  .menu-left {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .switch {
-    width: 34px;
-    height: 18px;
-    border-radius: 999px;
-    background: #3a3a3a;
-    position: relative;
-    transition: 0.15s;
-  }
-
-  .switch-thumb {
-    width: 14px;
-    height: 14px;
-    border-radius: 50%;
-    background: white;
-    position: absolute;
-    top: 2px;
-    left: 2px;
-    transition: 0.15s;
-  }
-
-  .switch.active {
-    background: #22c55e;
-  }
-
-  .switch.active .switch-thumb {
-    left: 18px;
+    height: 1px;
+    margin: 5px 9px;
+    border: 0;
+    background: var(--bt-border);
   }
 }

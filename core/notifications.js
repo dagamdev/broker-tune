@@ -1,9 +1,20 @@
+const NOTIFICATION_DURATION = 5_000
+
 function createNotificationsContainer () {
-  document.body.insertAdjacentHTML('beforeend', '<div class="bt-notifications-container"></div>')
+  const container = document.createElement('div')
+  container.className = 'bt-ui bt-notifications-container'
+  container.role = 'status'
+  document.body.append(container)
+
+  return container
+}
+
+function getNotificationsContainer () {
+  return document.querySelector('.bt-notifications-container')
 }
 
 function removeNotificationsContainer () {
-  document.querySelector('.bt-notifications-container')?.remove()
+  getNotificationsContainer()?.remove()
 }
 
 /**
@@ -15,50 +26,40 @@ function removeNotificationsContainer () {
 function notifyPayoutChange (assetName, oldPayout, newPayout) {
   const increased = newPayout > oldPayout
 
-  showNotification({
-    type: increased ? 'success' : 'danger',
-    icon: increased ? '🟢' : '🔴',
-    title: `${assetName} ${increased ? 'subió' : 'bajó'} de ${oldPayout}% a ${newPayout}%`,
-    description: increased ? 'Mejor condición de pago' : 'Condición menos favorable'
-  })
+  const notification = document.createElement('div')
+  notification.className = `bt-notification ${increased ? 'up' : 'down'}`
+  notification.innerHTML = `
+    <span class="bt-notification-direction">${createIcon(increased ? 'arrowUp' : 'arrowDown')}</span>
+    <span class="bt-notification-asset"></span>
+    <span class="bt-notification-old">${oldPayout}%</span>
+    ${createIcon('arrowRight')}
+    <strong class="bt-notification-new">${newPayout}%</strong>
+    <button type="button" class="bt-notification-close" aria-label="Cerrar aviso">${createIcon('close')}</button>
+  `
+  // El nombre se lee de la página, por eso no se inserta como HTML
+  notification.querySelector('.bt-notification-asset').textContent = assetName
+
+  showNotification(notification)
 }
 
 /**
- * @param {{ type: 'success' | 'danger', icon: string, title: string, description: string }} options
+ * Muestra un aviso que se cierra solo, salvo mientras el ratón está encima.
+ * @param {HTMLElement} notification
  */
-function showNotification ({ type, icon, title, description }) {
-  if (!document.querySelector('.bt-notifications-container')) createNotificationsContainer()
-
-  const notification = document.createElement('div')
-  notification.className = `bt-notification ${type}`
-  notification.innerHTML = `
-    <div class="bt-content">
-      <span class="bt-icon">${icon}</span>
-      <div class="bt-text">
-        <div class="bt-title"></div>
-        <div class="bt-desc"></div>
-      </div>
-    </div>
-    <button class="bt-close">✕</button>
-  `
-  // El título incluye texto leído de la página, por eso no se inserta como HTML
-  notification.querySelector('.bt-title').textContent = title
-  notification.querySelector('.bt-desc').textContent = description
-
-  const delay = 5_000
-  const startTimeout = () => setTimeout(() => notification.remove(), delay)
+function showNotification (notification) {
+  const startTimeout = () => setTimeout(() => notification.remove(), NOTIFICATION_DURATION)
   let timeout = startTimeout()
 
-  notification.querySelector('.bt-close').addEventListener('click', () => {
+  notification.querySelector('.bt-notification-close').addEventListener('click', () => {
     clearTimeout(timeout)
     notification.remove()
   })
-
-  // No se cierra mientras el ratón está encima
   notification.addEventListener('mouseenter', () => clearTimeout(timeout))
   notification.addEventListener('mouseleave', () => {
     timeout = startTimeout()
   })
 
-  document.querySelector('.bt-notifications-container').appendChild(notification)
+  const container = getNotificationsContainer() ?? createNotificationsContainer()
+  container.dataset.theme = getUiTheme()
+  container.append(notification)
 }

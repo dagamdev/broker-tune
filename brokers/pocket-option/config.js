@@ -6,32 +6,45 @@ registerBroker({
   defaultTheme: 'dark-blue',
   features: {
     cleanInterface: {
-      name: '🧹 Modo interfaz limpia',
-      description: 'Oculta algunos paneles y elementos del broker para dejar el gráfico más limpio.',
+      group: 'view',
+      name: 'Limpia',
+      description: 'Oculta la barra lateral y el sentimiento del mercado. Puedes seguir operando.',
       requireClass: true
     },
-    keyboardShortcuts: {
-      name: '⌨️ Atajos de teclado para activos',
-      description: 'Permite cambiar entre los activos abiertos usando atajos de teclado. Usa <b>Ctrl + 1</b> para ir al primer activo y <b>Ctrl + 2</b> para el segundo etc.'
-    },
     superCleanMode: {
-      name: '🧪 Modo super limpio (Backtesting)',
-      description: 'Oculta casi todos los paneles del broker dejando solo el gráfico y los activos abiertos. Ideal para análisis o backtesting visual.',
+      group: 'view',
+      name: 'Solo gráfico',
+      description: 'Deja solo el gráfico y los activos abiertos. Ideal para análisis o backtesting.',
       requireClass: true
     },
     deepDarkMode: {
-      name: '🌙 Modo oscuro profundo',
-      description: 'Aplica un tema aún más oscuro al broker para reducir el brillo y mejorar la concentración durante el trading.',
+      group: 'look',
+      name: 'Oscuro profundo',
+      icon: 'moon',
+      description: 'Un tema más oscuro que el del broker, para descansar la vista.',
       requireClass: true
     },
     hideMarketSentiment: {
-      name: '📉 Ocultar sentimiento del mercado',
-      description: 'Oculta la barra vertical que muestra el porcentaje de traders en cada dirección.',
+      group: 'look',
+      name: 'Ocultar sentimiento',
+      icon: 'sentiment',
+      description: 'Oculta la barra con el porcentaje de traders en cada dirección.',
+      includedInViews: true,
       requireClass: true
     },
+    keyboardShortcuts: {
+      group: 'shortcuts',
+      name: 'Cambiar de activo',
+      icon: 'swap',
+      keys: 'Ctrl  1–9',
+      description: 'Ctrl + número abre ese activo de la barra superior.'
+    },
     timeframeHotkeys: {
-      name: '⏳ Atajos para temporalidades',
-      description: 'Permite cambiar la temporalidad del gráfico usando atajos de teclado. Usa <b>Alt + 1</b> para ir a 5s <b>Alt + 2</b> para 10s, etc.'
+      group: 'shortcuts',
+      name: 'Cambiar temporalidad',
+      icon: 'clock',
+      keys: 'Alt  1–9',
+      description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente.'
     }
   }
 })
