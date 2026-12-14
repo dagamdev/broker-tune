@@ -107,7 +107,7 @@ function changeEvent ({ target }) {
   const { id, checked } = target
 
   // featureStates se actualiza en toggleFeature, que necesita conocer el estado anterior
-  chrome.runtime.sendMessage({ action: 'updateData', data: { featureStates: { ...featureStates, [id]: checked } } }, () => {
+  saveSettings(activeBroker.id, { featureStates: { ...featureStates, [id]: checked } }).then(() => {
     toggleFeature(id, checked)
   })
 }
@@ -125,10 +125,8 @@ function clickEvent (ev) {
 
   if (target.id === 'toggleCompactMode') {
     setCompactMode(!compactMode)
-
-    chrome.runtime.sendMessage({ action: 'updateData', data: { compactMode } }, () => {
-      target.textContent = compactMode ? 'Expandir' : 'Compactar'
-    })
+    target.textContent = compactMode ? 'Expandir' : 'Compactar'
+    saveSettings(activeBroker.id, { compactMode })
   }
 
   activeBroker.onClick?.(ev)

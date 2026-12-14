@@ -33,6 +33,15 @@
   --text-color: #e2e8f0;
 }
 
+.dark-blue {
+  --bg-color: #1e2131;
+  --bg-secondary: #262c41;
+  --secondary-text: #8ea5c0;
+  --hover: #262b3d;
+  --border: rgba(96, 125, 139, .2);
+  --text-color: #fff;
+}
+
 .deepDarkMode {
   --bg-color: #0f0f0f;      
   --bg-secondary: #1a1a1a; 
@@ -74,6 +83,11 @@ body{
     font: bold;
     font-size: x-large;
   }
+}
+
+.broker-name {
+  font-size: 13px;
+  color: var(--secondary-text);
 }
 
 .header-footer {

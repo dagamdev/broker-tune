@@ -18,7 +18,8 @@ function isIndexKey ({ key }) {
  * @param {KeyboardEvent} ev
  */
 function handleAssetShortcut (ev) {
-  const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]
+  // Las flechas solo sirven en los brokers que indican cuál es el activo abierto
+  const step = activeBroker.isActiveAsset && { ArrowLeft: -1, ArrowRight: 1 }[ev.key]
   if (!step && !isIndexKey(ev)) return
 
   ev.preventDefault()

@@ -18,7 +18,7 @@ extendBroker('quotex', {
 
       if (newState) {
         const wasMenuOpen = await selectQuotexTheme(themePositions.black)
-        if (wasMenuOpen) lockBrokerThemes()
+        if (wasMenuOpen) lockQuotexThemes()
       } else if (newState === false && oldState) {
         const position = themePositions[theme] ?? themePositions.black
         if (position !== themePositions.black) await selectQuotexTheme(position)
@@ -76,4 +76,17 @@ async function selectQuotexTheme (position) {
  */
 function toggleQuotexSettings (attempts) {
   return findAndClick(selectors.sidebarButtons, attempts, 2)
+}
+
+/**
+ * Impide cambiar de tema en Quotex mientras el modo oscuro profundo está activo.
+ */
+function lockQuotexThemes () {
+  document.querySelectorAll(selectors.deepDarkMode.themeOptions).forEach((element, i) => {
+    if (i === 2) return
+    element.addEventListener('click', e => {
+      if (featureStates.deepDarkMode) e.preventDefault()
+    })
+    element.title = `Desactiva la función "${features.deepDarkMode.name}" para poder cambiar entre los temas del broker`
+  })
 }

@@ -12,7 +12,7 @@ extendBroker('quotex', {
     }
 
     if (featureStates.deepDarkMode && matchOrFind(node, selectors.deepDarkMode.themeOptions)) {
-      lockBrokerThemes()
+      lockQuotexThemes()
     }
 
     if (featureStates.payoutChangeAlerts) readActivePayout(node)

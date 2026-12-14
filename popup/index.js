@@ -1,37 +1,46 @@
 'use strict'
 
-// De momento el popup solo gestiona Quotex; más adelante detectará el broker de la pestaña abierta
-const broker = BROKERS.quotex
-const { features } = broker
-const featureKeys = Object.keys(features)
+/** @type {Broker} */
+let broker
 
 /** @type {Record<string, boolean>} */
-let featureStates = Object.fromEntries(featureKeys.map(key => [key, false]))
+let featureStates = {}
 
-let theme = broker.defaultTheme, compactMode = false
+let theme, compactMode = false
 
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const { name, version } = chrome.runtime.getManifest()
   document.title = name
   document.getElementById('title').textContent = name
   document.getElementById('version').textContent = 'v' + version
 
-  localStorageGet(null, (result) => {
-    if (result.featureStates) featureStates = result.featureStates
-    if (result.theme) theme = result.theme
-    if (result.compactMode) compactMode = result.compactMode
+  broker = await getActiveTabBroker()
+  document.getElementById('broker').textContent = broker.name
 
-    updatePopupTheme()
-    updateCompactMode()
-    updateActiveFeaturesCount()
+  const settings = await loadSettings(broker.id)
+  featureStates = Object.fromEntries(Object.keys(broker.features).map(key => [key, Boolean(settings.featureStates[key])]))
+  theme = settings.theme ?? broker.defaultTheme
+  compactMode = settings.compactMode
 
-    document.querySelector('.container').innerHTML = featureKeys.map(createFeature).join('')
-    document.body.classList.remove('hiden')
-  })
+  updatePopupTheme()
+  updateCompactMode()
+  updateActiveFeaturesCount()
+
+  document.querySelector('.container').innerHTML = Object.keys(broker.features).map(createFeature).join('')
+  document.body.classList.remove('hiden')
 })
 
+/**
+ * Broker de la pestaña abierta o, si no es la de ningún broker, Quotex.
+ */
+async function getActiveTabBroker () {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true })
+
+  return (tab?.url && getBrokerByHostname(new URL(tab.url).hostname)) || BROKERS.quotex
+}
+
 document.addEventListener('change', ({ target }) => {
-  if (!(target instanceof HTMLInputElement) || !featureKeys.includes(target.id)) return
+  if (!(target instanceof HTMLInputElement) || !(target.id in featureStates)) return
 
   const { id, checked } = target
   featureStates[id] = checked
@@ -39,7 +48,7 @@ document.addEventListener('change', ({ target }) => {
   if (id === 'deepDarkMode') updatePopupTheme()
   updateActiveFeaturesCount()
 
-  localStorageSet({ featureStates }, () => {
+  saveSettings(broker.id, { featureStates }).then(() => {
     sendToBrokerTabs({ type: 'UPDATE_FEATURE', featureName: id, newState: checked })
   })
 })
@@ -50,7 +59,7 @@ document.addEventListener('click', ({ target }) => {
   compactMode = !compactMode
   updateCompactMode()
 
-  localStorageSet({ compactMode }, () => {
+  saveSettings(broker.id, { compactMode }).then(() => {
     sendToBrokerTabs({ type: 'UPDATE_COMPACTMODE', newState: compactMode })
   })
 })
@@ -59,7 +68,7 @@ document.addEventListener('click', ({ target }) => {
  * @param {string} featureName
  */
 function createFeature (featureName) {
-  const { name, description, inDevelopment } = features[featureName]
+  const { name, description, inDevelopment } = broker.features[featureName]
 
   return `<article class="feature${inDevelopment ? ' disabled' : ''}"${inDevelopment ? ' title="En desarrollo"' : ''}>
     <div class="feature-info">
@@ -77,7 +86,7 @@ function createFeature (featureName) {
 }
 
 function updatePopupTheme () {
-  document.body.classList.remove('deepDarkMode', broker.defaultTheme, theme)
+  document.body.classList.remove('deepDarkMode', theme)
   document.body.classList.add(featureStates.deepDarkMode ? 'deepDarkMode' : theme)
 }
 
@@ -89,7 +98,7 @@ function updateCompactMode () {
 function updateActiveFeaturesCount () {
   const active = Object.values(featureStates).filter(Boolean).length
 
-  document.getElementById('activeFeaturesCount').textContent = `${active} / ${featureKeys.length} funciones activas`
+  document.getElementById('activeFeaturesCount').textContent = `${active} / ${Object.keys(broker.features).length} funciones activas`
 }
 
 /**

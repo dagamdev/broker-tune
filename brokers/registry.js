@@ -22,7 +22,7 @@
  * @property {Record<string, any>} selectors
  * @property {Record<string, (newState: boolean, oldState: boolean) => void | Promise<void>>} [handlers]
  * @property {(className: string) => string} [parseTheme] Obtiene el tema a partir de las clases de <html>.
- * @property {(asset: Element) => boolean} [isActiveAsset]
+ * @property {(asset: Element) => boolean} [isActiveAsset] Necesario para cambiar de activo con las flechas.
  * @property {(node: HTMLElement) => void} [onNodeAdded]
  * @property {(mutation: MutationRecord) => void} [onTextChanged]
  * @property {(ev: PointerEvent) => void | Promise<void>} [onClick]

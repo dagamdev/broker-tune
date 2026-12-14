@@ -3,10 +3,15 @@
   "name": "BrokerTune",
   "version": "3.0.0",
   "description": "Mejora la interfaz de tu broker: modos limpios, tema oscuro profundo, atajos de teclado y más.",
-  "permissions": ["scripting", "storage", "tabs"],
+  "permissions": [
+    "scripting",
+    "storage",
+    "tabs"
+  ],
   "host_permissions": [
     "https://quotex.com/*",
-    "https://qxbroker.com/*"
+    "https://qxbroker.com/*",
+    "https://pocketoption.com/*"
   ],
   "icons": {
     "16": "icons/icon-16.png",
@@ -35,6 +40,7 @@
         "brokers/quotex/handlers.js",
         "brokers/quotex/page-events.js",
         "brokers/quotex/context-menu.js",
+        "core/storage.js",
         "core/state.js",
         "core/dom.js",
         "core/theme.js",
@@ -46,6 +52,32 @@
         "core/main.js"
       ],
       "all_frames": true
+    },
+    {
+      "matches": [
+        "https://pocketoption.com/*"
+      ],
+      "css": [
+        "core/panel.css",
+        "core/notifications.css",
+        "brokers/pocket-option/styles.css"
+      ],
+      "js": [
+        "brokers/registry.js",
+        "brokers/pocket-option/config.js",
+        "brokers/pocket-option/selectors.js",
+        "brokers/pocket-option/handlers.js",
+        "core/storage.js",
+        "core/state.js",
+        "core/dom.js",
+        "core/theme.js",
+        "core/notifications.js",
+        "core/panel.js",
+        "core/features.js",
+        "core/shortcuts.js",
+        "core/observers.js",
+        "core/main.js"
+      ]
     }
   ],
   "background": {

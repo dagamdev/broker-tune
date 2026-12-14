@@ -7,14 +7,18 @@
   <script src="../core/storage.js"></script>
   <script src="../brokers/registry.js"></script>
   <script src="../brokers/quotex/config.js"></script>
+  <script src="../brokers/pocket-option/config.js"></script>
   <script src="./index.js"></script>
   <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="black hiden">
+<body class="hiden">
   <header class="header">
     <div class="title-div">
       <img src="../icons/icon.svg" alt="Logo" width="40" height="40">
-      <h1 id="title">BrokerTune</h1>
+      <div>
+        <h1 id="title">BrokerTune</h1>
+        <div id="broker" class="broker-name"></div>
+      </div>
     </div>
     <div class="header-footer">
       <div id="activeFeaturesCount" class="feature-count"></div>

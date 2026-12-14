@@ -1,35 +1,41 @@
-function initialize () {
-  chrome.runtime.sendMessage({ action: 'getData' }, (response) => {
-    if (response.featureStates) featureStates = response.featureStates
-    if (response.theme) theme = response.theme
-    if (response.compactMode) compactMode = response.compactMode
+async function initialize () {
+  const settings = await loadSettings(activeBroker.id)
 
-    featureKeys.forEach(featureKey => {
-      const state = featureStates[featureKey]
-      toggleFeatureClass(featureKey, state)
-      handlers[featureKey]?.(state, false)
-    })
+  featureStates = getKnownFeatureStates(settings)
+  compactMode = settings.compactMode
+  if (settings.theme) theme = settings.theme
 
-    loadedPage = true
+  featureKeys.forEach(featureKey => {
+    const state = featureStates[featureKey]
+    toggleFeatureClass(featureKey, state)
+    handlers[featureKey]?.(state, false)
   })
+
+  loadedPage = true
+  updateBrokerTheme(document.documentElement.className)
 }
 
 /**
  * Aplica los cambios hechos en el popup o en otra pestaña.
  */
-function updateData () {
-  chrome.runtime.sendMessage({ action: 'getData' }, (response) => {
-    if (response.theme) theme = response.theme
-    if (response.compactMode) compactMode = response.compactMode
-
-    if (response.featureStates) {
-      featureKeys.forEach(featureKey => {
-        toggleFeature(featureKey, response.featureStates[featureKey])
-      })
-    }
-  })
-
+async function syncSettings () {
   updateBrokerTheme(document.documentElement.className)
+
+  const settings = await loadSettings(activeBroker.id)
+  const newStates = getKnownFeatureStates(settings)
+
+  compactMode = settings.compactMode
+  if (settings.theme) theme = settings.theme
+
+  featureKeys.forEach(featureKey => toggleFeature(featureKey, newStates[featureKey]))
+}
+
+/**
+ * Estado de todas las funciones del broker, también de las que aún no se habían guardado.
+ * @param {BrokerSettings} settings
+ */
+function getKnownFeatureStates (settings) {
+  return Object.fromEntries(featureKeys.map(key => [key, Boolean(settings.featureStates[key])]))
 }
 
 /**

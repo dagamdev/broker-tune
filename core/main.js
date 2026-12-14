@@ -17,7 +17,7 @@ if (document.readyState === 'complete') start()
 else window.addEventListener('load', start, { once: true, signal })
 
 document.addEventListener('visibilitychange', () => {
-  if (document.visibilityState === 'visible') updateData()
+  if (document.visibilityState === 'visible') syncSettings()
 }, { signal })
 
 window.addEventListener('resize', resizeEvent, { signal })
