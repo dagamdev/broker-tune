@@ -6,6 +6,9 @@
 // Capturas que se muestran en el menú, de la más reciente a la más antigua
 const CONTEXT_MENU_SCREENSHOTS = 6
 
+/** Gráfico sobre el que se abrió el menú, si fue sobre uno. @type {Element | undefined} */
+let contextMenuChart
+
 function getContextMenu () {
   return document.getElementById('bt-context-menu')
 }
@@ -27,6 +30,7 @@ function contextMenuEvent (ev) {
   if (ev.target.closest('input, textarea, [contenteditable]') || !contextMenu.isTarget(ev.target)) return
 
   ev.preventDefault()
+  contextMenuChart = findChartAt(ev.clientX, ev.clientY)
   showContextMenu(ev.clientX, ev.clientY)
 }
 
@@ -49,7 +53,8 @@ function contextMenuClick ({ target }) {
   const { contextMenu } = activeBroker
   const { action, value } = option.dataset
 
-  if (action === 'draw') contextMenu.selectDrawTool(value)
+  if (action === 'copyChart') copyChartImage(contextMenuChart)
+  else if (action === 'draw') contextMenu.selectDrawTool(value)
   else if (action === 'clearDrawings') contextMenu.clearDrawings()
   else if (action === 'settings') contextMenu.openSettings()
   else if (action === 'screenshot') copyTradeScreenshot(Number(value))
@@ -63,6 +68,11 @@ function renderContextMenu () {
   const sections = []
 
   if (featureStates.advancedContextMenu) {
+    // Solo si el clic fue sobre el gráfico
+    if (contextMenuChart) {
+      sections.push(`<button type="button" data-action="copyChart">${createIcon('camera')}Copiar gráfico</button>`)
+    }
+
     sections.push(`
       <div class="bt-group-title">Dibujar</div>
       ${contextMenu.drawTools.map(({ icon, name, id }) => (

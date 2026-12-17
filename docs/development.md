@@ -106,10 +106,14 @@ Los puntos de conexión opcionales (`parseTheme`, `isActiveAsset`, `onNodeAdded`
   `/translate/<idioma>.json`, el mismo archivo que descarga la página. Pocket Option sí: cada una tiene su `data-type`.
 - **Menú de clic derecho:** es común (`core/context-menu.js`) y se arma cada vez que se abre. Cada broker aporta en
   `contextMenu` dónde se abre, sus herramientas y qué hace cada opción.
+- **Imagen del gráfico** (`core/chart-image.js`): la usan "Copiar gráfico" y las capturas de operaciones. Solo copia
+  los lienzos, así que lo que el broker pone encima en HTML no sale. La cabecera se arma con `selectors.chartInfo` de
+  cada broker. Los iconos del activo se redibujan desde SVG (resolviendo los `<use>` a archivos del mismo dominio),
+  sprites de `background-image` o imágenes; las de otro dominio se omiten porque impedirían exportar la imagen.
 - **Capturas de operaciones:** el gráfico de los dos brokers es WebGL y borra su imagen tras mostrarla, así que se lee
   dentro de `requestAnimationFrame`, justo después de que la página lo dibuje (`core/screenshots.js`). Así no hace falta
-  `captureVisibleTab`, que pediría el permiso `<all_urls>`. Para añadirlas a otro broker basta con un selector
-  `tradeScreenshots.chart` y llamar a `saveTradeScreenshots` cuando cierre una operación (`brokers/*/trades.js`).
+  `captureVisibleTab`, que pediría el permiso `<all_urls>`. Para añadirlas a otro broker basta con los selectores
+  de `chartInfo` y llamar a `saveTradeScreenshots` cuando cierre una operación (`brokers/*/trades.js`).
 - **Detectar el cierre:** la señal es el aviso de cierre del broker, que aparece aunque su panel de operaciones esté
   oculto. Los datos de cada operación salen de su lista si está en la página; si no, del aviso. Pocket Option junta en un
   solo aviso las que cierran a la vez, y Quotex muestra solo uno.

@@ -45,6 +45,10 @@ fs.writeFileSync(process.argv[1],'document.dispatchEvent(new Event(\"brokertune:
   pérdida, el "Profit" del aviso es 0. La dirección se lee del color del icono, porque el texto depende del idioma.
 - **Cierres en Quotex:** muestra un solo aviso aunque cierren varias. La lista de cerradas se rellena de golpe al cargar
   el historial, así que solo cuenta junto a un aviso. El "+1.50 $" es el pago con el importe incluido, no el beneficio.
+- **Quotex reutiliza clases:** el botón del menú de temporalidades abierto lleva la misma clase que la opción activa
+  (`.x666S`) y contiene las opciones, así que `closest` falla. Sus banderas son `<use>` a `/profile/images/flags.svg`.
+- **Indicadores:** los dibujan en el mismo lienzo que el gráfico (también los de panel propio, como MACD); sus nombres
+  son HTML. En Quotex, indicadores (`.FU1Jc`) y dibujos (`.BGMCh`) van en la misma lista con clases distintas.
 - **Menú de dibujos de Pocket Option:** se cierra con `mousedown` fuera, no con su botón. Las herramientas se dibujan en
   el precio actual.
 - Para ver qué cambia en la página al abrir o cerrar una operación, un `MutationObserver` que registre nodos añadidos y

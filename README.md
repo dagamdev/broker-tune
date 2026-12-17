@@ -19,12 +19,12 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 | Ocultar sentimiento | ✓ | ✓ | Oculta la barra con el porcentaje de traders en cada dirección. |
 | Cambiar de activo | ✓ | ✓ | Abre los activos con el teclado. |
 | Cambiar temporalidad | ✓ | ✓ | Cambia la temporalidad del gráfico con el teclado. |
-| Menú de clic derecho | ✓ | ✓ | Herramientas de dibujo, borrar todos los dibujos y ajustes del broker sobre el gráfico. |
+| Menú de clic derecho | ✓ | ✓ | Copiar el gráfico como imagen, herramientas de dibujo, borrar todos los dibujos y ajustes del broker. |
 | Expirar al cierre de vela | ✓ | | Pone la expiración en hora de cierre, para que coincida con el final de la vela de 1 minuto. |
 | Bloquear últimos 30 s | ✓ | | Desactiva comprar y vender en los últimos 30 segundos de la vela de 1 minuto. |
 | Avisar cambio de payout | ✓ | ✓ | Avisa cuando cambia el porcentaje de pago del activo abierto. |
 | Abrir activo desde avisos | ✓ | | Al hacer clic en una notificación de precio, abre su activo. |
-| Capturas de operaciones | ✓ | ✓ | Guarda una imagen del gráfico al cerrar cada operación, con sus datos, para copiarla desde el clic derecho. |
+| Capturas de operaciones | ✓ | ✓ | Guarda una imagen del gráfico al cerrar cada operación, con su resultado, para copiarla desde el clic derecho. |
 
 ### Atajos
 
@@ -52,6 +52,9 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 - **Capturas de operaciones** solo guarda las de la sesión: se borran al recargar la página. Captura solo el gráfico
   (no el saldo) y solo si la pestaña está visible cuando cierra la operación. En Pocket Option, si cierran varias a la
   vez con el panel de operaciones cerrado, se guarda una sola captura con el resultado conjunto.
+- **Copiar gráfico** solo aparece al hacer clic derecho sobre el gráfico. La imagen lleva arriba el activo con sus
+  iconos, la temporalidad, el payout, los indicadores y la hora, y deja fuera lo que el broker pone encima del gráfico.
+  Las capturas de operaciones usan la misma cabecera, con el resultado.
 - **Menú de clic derecho** se abre en cualquier parte de la página de operar, salvo en los campos de texto. En Pocket
   Option, las herramientas se dibujan en el precio actual y luego se pueden arrastrar.
 - Los brokers cambian su web a menudo. Si algo deja de funcionar, abre un

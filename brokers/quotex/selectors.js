@@ -42,9 +42,20 @@ extendBroker('quotex', {
       // "Delete all", al final del panel de dibujos
       clearButton: '.NGn4m button'
     },
-    tradeScreenshots: {
+    chartInfo: {
       // Contiene los lienzos del gráfico, que es lo que se captura
       chart: '.chart-container',
+      // Banderas en SVG del activo abierto, en el panel de operar
+      assetIcons: '.lGE3t .I7RYG',
+      assetName: '.lGE3t .paPcy',
+      payout: '.lGE3t .eB25d',
+      timeframe: '.NDbAT .HgaSf',
+      // Los dibujos usan otra fila (.BGMCh), así que no se confunden
+      indicator: '.udezf .FU1Jc',
+      indicatorName: '.jVVxh',
+      indicatorParams: '.pELNd'
+    },
+    tradeScreenshots: {
       // Aviso de operación cerrada: activo y pago
       closeNotice: '.UxUew',
       noticeAsset: '.ujQXb',

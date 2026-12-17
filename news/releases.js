@@ -23,6 +23,11 @@ const RELEASES = [
     items: [
       {
         icon: 'camera',
+        title: 'Copiar gráfico',
+        description: 'Clic derecho en el gráfico para copiarlo como imagen, con sus indicadores, el activo y la temporalidad, y sin nada de lo que el broker pone encima.'
+      },
+      {
+        icon: 'camera',
         title: 'Capturas de operaciones',
         description: 'Al cerrar cada operación se guarda una imagen del gráfico con el activo, la dirección y el resultado. Cópiala desde el clic derecho para compartirla.'
       },
