@@ -23,8 +23,8 @@ document.addEventListener('visibilitychange', () => {
 fullscreenQuery.addEventListener('change', updatePanelVisibility, { signal })
 document.addEventListener('click', clickEvent, { signal })
 
-if (activeBroker.onContextMenu) {
-  document.addEventListener('contextmenu', activeBroker.onContextMenu, { signal })
+if (activeBroker.contextMenu) {
+  document.addEventListener('contextmenu', contextMenuEvent, { signal })
 }
 
 // Cambios hechos desde el popup

@@ -31,6 +31,7 @@
         "ui/styles.css",
         "core/panel.css",
         "core/notifications.css",
+        "core/context-menu.css",
         "brokers/quotex/styles.css"
       ],
       "js": [
@@ -40,6 +41,7 @@
         "brokers/quotex/handlers.js",
         "brokers/quotex/page-events.js",
         "brokers/quotex/context-menu.js",
+        "brokers/quotex/trades.js",
         "ui/icons.js",
         "ui/tooltip.js",
         "ui/controls.js",
@@ -48,6 +50,8 @@
         "core/dom.js",
         "core/theme.js",
         "core/notifications.js",
+        "core/screenshots.js",
+        "core/context-menu.js",
         "core/panel.js",
         "core/features.js",
         "core/shortcuts.js",
@@ -64,6 +68,7 @@
         "ui/styles.css",
         "core/panel.css",
         "core/notifications.css",
+        "core/context-menu.css",
         "brokers/pocket-option/styles.css"
       ],
       "js": [
@@ -71,6 +76,8 @@
         "brokers/pocket-option/config.js",
         "brokers/pocket-option/selectors.js",
         "brokers/pocket-option/handlers.js",
+        "brokers/pocket-option/context-menu.js",
+        "brokers/pocket-option/trades.js",
         "ui/icons.js",
         "ui/tooltip.js",
         "ui/controls.js",
@@ -79,6 +86,8 @@
         "core/dom.js",
         "core/theme.js",
         "core/notifications.js",
+        "core/screenshots.js",
+        "core/context-menu.js",
         "core/panel.js",
         "core/features.js",
         "core/shortcuts.js",

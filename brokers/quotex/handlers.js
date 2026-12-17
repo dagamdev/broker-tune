@@ -40,14 +40,6 @@ extendBroker('quotex', {
       } else {
         removeNotificationsContainer()
       }
-    },
-
-    advancedContextMenu (newState) {
-      if (newState) {
-        createContextMenu()
-      } else {
-        getContextMenu()?.remove()
-      }
     }
   }
 })

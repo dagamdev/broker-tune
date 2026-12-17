@@ -45,6 +45,18 @@ registerBroker({
       icon: 'clock',
       keys: 'Alt  1–9',
       description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente.'
+    },
+    advancedContextMenu: {
+      group: 'shortcuts',
+      name: 'Menú de clic derecho',
+      icon: 'pointer',
+      description: 'El clic derecho en el gráfico abre herramientas de dibujo y los ajustes de Pocket Option.'
+    },
+    tradeScreenshots: {
+      group: 'trading',
+      name: 'Capturas de operaciones',
+      icon: 'camera',
+      description: 'Guarda una imagen del gráfico al cerrar cada operación. Cópiala desde el clic derecho para compartirla. Se borran al recargar la página.'
     }
   }
 })

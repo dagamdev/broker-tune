@@ -79,8 +79,8 @@ No cambies el nombre interno de una función publicada: es la clave con la que s
    Primero van `brokers/registry.js` y los archivos del broker; después, `ui/` y `core/`.
 3. Carga su `config.js` en `popup/index.html`.
 
-Los puntos de conexión opcionales (`parseTheme`, `isActiveAsset`, `onNodeAdded`, `onTextChanged`, `onClick` y
-`onContextMenu`) están documentados en `brokers/registry.js`.
+Los puntos de conexión opcionales (`parseTheme`, `isActiveAsset`, `onNodeAdded`, `onNodeRemoved`, `onTextChanged` y
+`contextMenu`) están documentados en `brokers/registry.js`.
 
 ## Interfaz
 
@@ -101,7 +101,16 @@ Los puntos de conexión opcionales (`parseTheme`, `isActiveAsset`, `onNodeAdded`
 - **Clics simulados:** algunas funciones pulsan botones del broker. Usa selectores concretos y detente si falta un paso:
   un selector ambiguo puede cambiar un ajuste de la cuenta del usuario.
 - **Dibujo en cualquier idioma:** Quotex no identifica sus herramientas, así que se buscan por su nombre en
-  `/translate/<idioma>.json`, el mismo archivo que descarga la página.
+  `/translate/<idioma>.json`, el mismo archivo que descarga la página. Pocket Option sí: cada una tiene su `data-type`.
+- **Menú de clic derecho:** es común (`core/context-menu.js`) y se arma cada vez que se abre. Cada broker aporta en
+  `contextMenu` dónde se abre, sus herramientas y qué hace cada opción.
+- **Capturas de operaciones:** el gráfico de los dos brokers es WebGL y borra su imagen tras mostrarla, así que se lee
+  dentro de `requestAnimationFrame`, justo después de que la página lo dibuje (`core/screenshots.js`). Así no hace falta
+  `captureVisibleTab`, que pediría el permiso `<all_urls>`. Para añadirlas a otro broker basta con un selector
+  `tradeScreenshots.chart` y llamar a `saveTradeScreenshots` cuando cierre una operación (`brokers/*/trades.js`).
+- **Detectar el cierre:** la señal es el aviso de cierre del broker, que aparece aunque su panel de operaciones esté
+  oculto. Los datos de cada operación salen de su lista si está en la página; si no, del aviso. Pocket Option junta en un
+  solo aviso las que cierran a la vez, y Quotex muestra solo uno.
 
 ## Comprobaciones antes de publicar
 
@@ -111,6 +120,8 @@ No hay pruebas automáticas en el repositorio. En las cuentas demo de los dos br
 - [ ] Las tres vistas se ven bien, también con el menú de dibujo abierto.
 - [ ] Oscuro profundo recupera el tema anterior al desactivarlo.
 - [ ] Los atajos cambian de activo y de temporalidad.
+- [ ] El clic derecho en el gráfico abre el menú y cada opción funciona.
+- [ ] Al cerrar operaciones (también dos a la vez) aparecen en el menú y se pueden pegar en otra app.
 - [ ] El panel sale con F11, con el botón de pantalla completa del broker y al recargar. En Chrome y en Brave.
 - [ ] Al recargar la extensión con la página abierta, nada se duplica.
 - [ ] La consola no muestra errores de la extensión.

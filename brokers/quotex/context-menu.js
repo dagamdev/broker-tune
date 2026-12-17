@@ -11,65 +11,13 @@ const DRAW_TOOLS = [
 ]
 
 extendBroker('quotex', {
-  onContextMenu (ev) {
-    if (!featureStates.advancedContextMenu || !location.pathname.includes('trade')) return
-
-    ev.preventDefault()
-    showContextMenu(ev.clientX, ev.clientY)
-  },
-
-  onClick ({ target }) {
-    const menu = getContextMenu()
-    if (!menu) return
-
-    const option = menu.contains(target) ? target.closest('button') : null
-
-    // Se cierra al hacer clic fuera o al elegir una opción
-    if (option || !menu.contains(target)) menu.classList.remove('show')
-    if (!option) return
-
-    if (option.dataset.draw) selectDrawTool(option.dataset.draw)
-    else toggleQuotexSettings(2)
+  contextMenu: {
+    isTarget: () => location.pathname.includes('trade'),
+    drawTools: DRAW_TOOLS.map(({ icon, name, quotexName }) => ({ icon, name, id: quotexName })),
+    selectDrawTool,
+    openSettings: () => toggleQuotexSettings(2)
   }
 })
-
-function getContextMenu () {
-  return document.getElementById('bt-context-menu')
-}
-
-function createContextMenu () {
-  const menu = document.createElement('div')
-  menu.id = 'bt-context-menu'
-  menu.className = 'bt-ui'
-  menu.innerHTML = `
-    <div class="bt-group-title">Dibujar</div>
-    ${DRAW_TOOLS.map(({ icon, name, quotexName }) => (
-      `<button type="button" data-draw="${quotexName}">${createIcon(icon)}${name}</button>`
-    )).join('')}
-    <hr>
-    <button type="button">${createIcon('sliders')}Ajustes de Quotex</button>
-  `
-  document.body.appendChild(menu)
-}
-
-/**
- * Muestra el menú junto al cursor, sin que se salga de la ventana.
- * @param {number} x
- * @param {number} y
- */
-function showContextMenu (x, y) {
-  const menu = getContextMenu()
-  if (!menu) return
-
-  menu.dataset.theme = getUiTheme()
-  menu.classList.add('show')
-
-  if (x + menu.offsetWidth > window.innerWidth) x -= menu.offsetWidth
-  if (y + menu.offsetHeight > window.innerHeight) y -= menu.offsetHeight
-
-  menu.style.left = `${x}px`
-  menu.style.top = `${y}px`
-}
 
 /**
  * Elige una herramienta de dibujo y cierra el menú de dibujos de Quotex.

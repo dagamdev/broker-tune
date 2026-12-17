@@ -1,0 +1,107 @@
+/* Menú del clic derecho */
+#bt-context-menu {
+  position: fixed;
+  z-index: 9999;
+  display: none;
+  width: 260px;
+  max-height: calc(100vh - 8px);
+  overflow-y: auto;
+  padding: 5px;
+  border: 1px solid var(--bt-border);
+  border-radius: 12px;
+  background: var(--bt-bg);
+
+  &.show {
+    display: block;
+  }
+
+  .bt-group-title {
+    margin: 0;
+    padding: 5px 9px 4px;
+  }
+
+  button {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    height: 34px;
+    padding: 0 9px;
+    border-radius: 7px;
+    text-align: left;
+
+    &:not(:disabled):is(:hover, :focus-visible) {
+      background: var(--bt-surface);
+
+      .bt-icon {
+        color: var(--bt-accent);
+      }
+    }
+
+    &:disabled {
+      color: var(--bt-text-soft);
+      cursor: default;
+    }
+  }
+
+  &[data-theme="light"] button:not(:disabled):is(:hover, :focus-visible) .bt-icon {
+    color: var(--bt-up);
+  }
+
+  hr {
+    height: 1px;
+    margin: 5px 9px;
+    border: 0;
+    background: var(--bt-border);
+  }
+}
+
+/* Cada captura: dirección, activo, resultado y hora */
+#bt-context-menu .bt-screenshot {
+  gap: 8px;
+  font-size: 13px;
+
+  > .bt-icon {
+    flex: none;
+    width: 15px;
+    height: 15px;
+  }
+
+  &.up > .bt-icon {
+    color: var(--bt-up);
+  }
+
+  &.down > .bt-icon {
+    color: var(--bt-down);
+  }
+
+  &.win .bt-screenshot-profit {
+    color: var(--bt-up);
+  }
+
+  &.loss .bt-screenshot-profit {
+    color: var(--bt-down);
+  }
+
+  &.draw .bt-screenshot-profit {
+    color: var(--bt-text-soft);
+  }
+}
+
+#bt-context-menu .bt-screenshot-asset {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#bt-context-menu .bt-screenshot-profit {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+#bt-context-menu .bt-screenshot-time {
+  color: var(--bt-text-soft);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}

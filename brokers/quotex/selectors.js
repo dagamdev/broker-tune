@@ -37,6 +37,20 @@ extendBroker('quotex', {
     advancedContextMenu: {
       drawButton: '.NDbAT .NNEiz',
       drawItem: '.zWTva li.djZO1'
+    },
+    tradeScreenshots: {
+      // Contiene los lienzos del gráfico, que es lo que se captura
+      chart: '.chart-container',
+      // Aviso de operación cerrada: activo y pago
+      closeNotice: '.UxUew',
+      noticeAsset: '.ujQXb',
+      noticePayout: '.GIbOO',
+      // Operación de la lista de cerradas. La celda del importe incluye el icono de dirección y el pago.
+      closedDeal: '.Woibv',
+      dealAsset: '.RxOUE',
+      dealAmount: '.Fqtla',
+      dealPayout: '.lCITV',
+      dealDirectionUp: '.icon-arrow-up-circle'
     }
   }
 })

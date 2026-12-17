@@ -43,6 +43,24 @@ function notifyPayoutChange (assetName, oldPayout, newPayout) {
 }
 
 /**
+ * Aviso breve con un texto, como la confirmación de que se copió una captura.
+ * @param {string} text
+ * @param {'up' | 'down'} kind `up` para lo que salió bien y `down` para los errores.
+ */
+function notifyMessage (text, kind) {
+  const notification = document.createElement('div')
+  notification.className = `bt-notification ${kind}`
+  notification.innerHTML = `
+    <span class="bt-notification-direction">${createIcon(kind === 'up' ? 'check' : 'close')}</span>
+    <span class="bt-notification-text"></span>
+    <button type="button" class="bt-notification-close" aria-label="Cerrar aviso">${createIcon('close')}</button>
+  `
+  notification.querySelector('.bt-notification-text').textContent = text
+
+  showNotification(notification)
+}
+
+/**
  * Muestra un aviso que se cierra solo, salvo mientras el ratón está encima.
  * @param {HTMLElement} notification
  */

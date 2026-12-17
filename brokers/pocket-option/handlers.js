@@ -21,7 +21,7 @@ extendBroker('pocket-option', {
 async function selectPocketTheme (themeName) {
   if (activeBroker.parseTheme(document.documentElement.className) === themeName) return
 
-  const { menuButton, settingsButton, themeButton, themeOptions, closeButton } = selectors.deepDarkMode
+  const { menuButton, settingsButton, themeButton, themeOptions, closeButton } = selectors.profileMenu
   const themeOption = `${themeOptions}[data-pm-theme="${themeName}"]`
 
   if (document.querySelector(themeOption)) {

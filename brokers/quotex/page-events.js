@@ -16,6 +16,8 @@ extendBroker('quotex', {
     }
 
     if (featureStates.payoutChangeAlerts) readActivePayout(node)
+
+    if (featureStates.tradeScreenshots) watchClosedTrades(node)
   },
 
   onTextChanged ({ target }) {

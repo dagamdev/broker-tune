@@ -53,6 +53,9 @@ Permite hacer clic en las notificaciones de precio para abrir automáticamente e
 🖱️ Menú contextual avanzado
 Reemplaza el menú de clic derecho del gráfico por uno personalizado con herramientas de dibujo y accesos rápidos.
 
+📸 Capturas de operaciones
+Guarda una imagen del gráfico al cerrar cada operación, con el activo, la dirección y el resultado, lista para copiar y compartir.
+
 Beneficios:
 - Interfaz de trading más limpia
 - Una sola extensión para Quotex y Pocket Option

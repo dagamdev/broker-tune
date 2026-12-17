@@ -88,5 +88,5 @@ function clickEvent (ev) {
   // Cierra el panel al hacer clic fuera. Los clics que simula la extensión en los ajustes del broker no cuentan
   if (ev.isTrusted && panel && !panel.root.contains(target) && !panel.toggle.contains(target)) setPanelOpen(false)
 
-  if (target instanceof Element) activeBroker.onClick?.(ev)
+  if (target instanceof Element) contextMenuClick(ev)
 }

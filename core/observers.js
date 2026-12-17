@@ -14,11 +14,19 @@ function startObservers (signal) {
     signal.addEventListener('abort', () => observer.disconnect())
   }
 
-  if (activeBroker.onNodeAdded) {
-    observe(document.body, { childList: true, subtree: true }, ({ addedNodes }) => {
-      addedNodes.forEach(node => {
-        if (node instanceof HTMLElement) activeBroker.onNodeAdded(node)
-      })
+  if (activeBroker.onNodeAdded || activeBroker.onNodeRemoved) {
+    observe(document.body, { childList: true, subtree: true }, ({ addedNodes, removedNodes }) => {
+      if (activeBroker.onNodeAdded) {
+        addedNodes.forEach(node => {
+          if (node instanceof HTMLElement) activeBroker.onNodeAdded(node)
+        })
+      }
+
+      if (activeBroker.onNodeRemoved) {
+        removedNodes.forEach(node => {
+          if (node instanceof HTMLElement) activeBroker.onNodeRemoved(node)
+        })
+      }
     })
   }
 

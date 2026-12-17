@@ -27,9 +27,19 @@
  * @property {(className: string) => string} [parseTheme] Obtiene el tema a partir de las clases de <html>.
  * @property {(asset: Element) => boolean} [isActiveAsset] Necesario para cambiar de activo con las flechas.
  * @property {(node: HTMLElement) => void} [onNodeAdded]
+ * @property {(node: HTMLElement) => void} [onNodeRemoved]
  * @property {(mutation: MutationRecord) => void} [onTextChanged]
- * @property {(ev: PointerEvent) => void | Promise<void>} [onClick]
- * @property {(ev: PointerEvent) => void} [onContextMenu]
+ * @property {ContextMenu} [contextMenu] Necesario para `advancedContextMenu` y `tradeScreenshots`.
+ */
+
+/**
+ * Opciones del menú del clic derecho (`core/context-menu.js`).
+ * @typedef {Object} ContextMenu
+ * @property {(target: Element) => boolean} isTarget Si el clic derecho en ese elemento abre el menú.
+ * @property {{ icon: string, name: string, id: string }[]} drawTools
+ * @property {(id: string) => void | Promise<void>} selectDrawTool
+ * @property {() => void | Promise<void>} [clearDrawings]
+ * @property {() => void | Promise<void>} openSettings
  */
 
 /** @typedef {BrokerConfig & BrokerContent} Broker */

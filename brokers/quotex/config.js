@@ -77,6 +77,12 @@ registerBroker({
       icon: 'bell',
       description: 'Haz clic en una notificación de precio para abrir su activo.',
       requireClass: true
+    },
+    tradeScreenshots: {
+      group: 'trading',
+      name: 'Capturas de operaciones',
+      icon: 'camera',
+      description: 'Guarda una imagen del gráfico al cerrar cada operación. Cópiala desde el clic derecho para compartirla. Se borran al recargar la página.'
     }
   }
 })
