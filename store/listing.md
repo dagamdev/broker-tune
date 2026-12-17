@@ -28,10 +28,22 @@ Aplica un tema aún más oscuro al broker para reducir el brillo y mejorar la co
 Oculta la barra que muestra el porcentaje de traders en cada dirección.
 
 ⌨️ Atajos de teclado para activos
-Permite abrir los activos de la lista usando atajos de teclado.
+Abre los activos de la lista con Ctrl + 1–9 y pasa al anterior o al siguiente con Ctrl + flechas.
 
 ⏳ Atajos para temporalidades
-Permite cambiar la temporalidad del gráfico usando atajos de teclado.
+Cambia la temporalidad del gráfico con Alt + 1–9 y pasa a la anterior o a la siguiente con Alt + flechas.
+
+🖱️ Menú contextual avanzado
+Reemplaza el menú de clic derecho por uno personalizado con herramientas de dibujo, borrar todos los dibujos y accesos rápidos.
+
+📋 Copiar gráfico
+Haz clic derecho en el gráfico para copiarlo como imagen, con sus indicadores, el activo, la temporalidad y el payout, sin los paneles que el broker pone encima.
+
+📸 Capturas de operaciones
+Guarda una imagen del gráfico al cerrar cada operación, con el activo, la dirección y el resultado, lista para copiar y compartir.
+
+⚠️ Cambio de payout
+Notifica cuando cambia el porcentaje de pago del activo abierto.
 
 🖥️ Panel en pantalla completa
 Añade un botón para cambiar las funciones sin salir de la pantalla completa.
@@ -44,21 +56,13 @@ Ajusta automáticamente el tiempo de expiración a la finalización de la vela d
 🔒 Bloqueo en los últimos 30s de vela
 Deshabilita los botones de compra y venta durante los últimos 30 segundos de la vela actual para evitar operar en la siguiente vela, solo para la temporalidad de 1m.
 
-⚠️ Cambio de payout
-Notifica cuando cambia el porcentaje de pago del activo abierto.
-
 🔔 Navegar desde notificaciones
 Permite hacer clic en las notificaciones de precio para abrir automáticamente el activo donde se generó la alerta.
-
-🖱️ Menú contextual avanzado
-Reemplaza el menú de clic derecho del gráfico por uno personalizado con herramientas de dibujo y accesos rápidos.
-
-📸 Capturas de operaciones
-Guarda una imagen del gráfico al cerrar cada operación, con el activo, la dirección y el resultado, lista para copiar y compartir.
 
 Beneficios:
 - Interfaz de trading más limpia
 - Una sola extensión para Quotex y Pocket Option
+- Comparte tus análisis y operaciones como imagen con un clic
 - Configuración automática de expiración (Quotex)
 - Menos distracciones mientras operas
 - Mejor enfoque en el gráfico
@@ -70,14 +74,14 @@ Nota:
 Esta extensión es una herramienta independiente diseñada para mejorar la experiencia de usuario en las plataformas Quotex y Pocket Option. No está afiliada ni es oficial de Quotex ni de Pocket Option. No opera por ti ni da señales o consejos de inversión.
 ```
 
-## Novedades de la 3.0.0
+## Novedades de la 3.1.0
 
-> Quotex tools ahora es BrokerTune.
-> • Funciona en quotex.com, el nuevo dominio de Quotex.
-> • Compatible con Pocket Option.
-> • Nuevo popup: más pequeño, con las funciones agrupadas y las teclas a la vista.
-> • Se conservan los ajustes que ya tenías.
-> • Chrome puede pedirte que aceptes el acceso a los nuevos sitios.
+> • Copiar gráfico: clic derecho en el gráfico para copiarlo como imagen con sus indicadores.
+> • Capturas de cada operación cerrada, listas para compartir, ahora también en Pocket Option.
+> • Pocket Option: menú de clic derecho, aviso de cambio de payout y Ctrl + flechas para cambiar de activo.
+> • Quotex: opción para borrar todos los dibujos.
+> • Alt + flechas para cambiar de temporalidad en los dos brokers.
+> • Página de novedades: el icono muestra un punto cuando hay una versión nueva.
 
 ## Prácticas de privacidad
 
