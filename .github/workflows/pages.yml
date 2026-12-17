@@ -1,0 +1,54 @@
+# Publica la web (site/) en GitHub Pages cuando cambia algo de lo que usa
+name: Web
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - site/**
+      - ui/**
+      - news/releases.js
+      - brokers/registry.js
+      - brokers/*/config.js
+      - icons/**
+      - store/*.png
+      - manifest.json
+      - .github/workflows/pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # La página usa archivos de la extensión con rutas "../". Se copian con la misma estructura y la página va a la
+      # raíz, así que esas rutas pasan a "./".
+      - name: Build
+        run: |
+          mkdir -p _site/brokers/quotex _site/brokers/pocket-option _site/news _site/store
+          cp site/* _site/
+          cp -r ui icons manifest.json _site/
+          cp brokers/registry.js _site/brokers/
+          cp brokers/quotex/config.js _site/brokers/quotex/
+          cp brokers/pocket-option/config.js _site/brokers/pocket-option/
+          cp news/releases.js _site/news/
+          cp store/*.png _site/store/
+          sed -i 's|"\.\./|"./|g' _site/index.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4

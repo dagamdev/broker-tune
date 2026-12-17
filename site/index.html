@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BrokerTune: Quotex y Pocket Option sin distracciones</title>
+  <meta name="description" content="Extensión gratuita para Chrome y Brave que limpia la interfaz de Quotex y Pocket Option, añade un tema oscuro profundo, atajos de teclado, avisos de payout y capturas de tus operaciones.">
+  <meta name="theme-color" content="#13161d">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BrokerTune">
+  <meta property="og:description" content="Quotex y Pocket Option sin distracciones: vistas limpias, oscuro profundo, atajos de teclado y capturas de tus operaciones.">
+  <meta property="og:image" content="https://brokertune.dagam.dev/store/promo-tile.png">
+  <!-- Ruta del manifest, para mostrar la versión. Al publicar, el workflow cambia "../" por "./" en este archivo. -->
+  <meta name="bt-manifest" content="../manifest.json">
+  <link rel="icon" href="../icons/icon-32.png">
+  <link rel="stylesheet" href="../ui/styles.css">
+  <link rel="stylesheet" href="./styles.css">
+  <!-- Los mismos scripts que el popup: la demo y la lista de funciones salen de la configuración real -->
+  <script src="../news/releases.js" defer></script>
+  <script src="../brokers/registry.js" defer></script>
+  <script src="../brokers/quotex/config.js" defer></script>
+  <script src="../brokers/pocket-option/config.js" defer></script>
+  <script src="../ui/icons.js" defer></script>
+  <script src="../ui/tooltip.js" defer></script>
+  <script src="../ui/controls.js" defer></script>
+  <script src="./index.js" defer></script>
+</head>
+<body class="bt-ui site">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#">
+        <img src="../icons/icon.svg" alt="" width="28" height="28">
+        BrokerTune
+      </a>
+      <nav aria-label="Secciones">
+        <a href="#funciones">Funciones</a>
+        <a href="#atajos">Atajos</a>
+        <a href="#novedades">Novedades</a>
+        <a href="#privacidad">Privacidad</a>
+        <a href="https://github.com/dagamdev/broker-tune" class="nav-github">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div class="hero-text">
+        <span class="eyebrow">Para Quotex y Pocket Option</span>
+        <h1>Tu broker, <span class="accent">sin distracciones</span></h1>
+        <p class="lead">
+          BrokerTune oculta los paneles que sobran, oscurece el tema y añade atajos de teclado, avisos de payout y
+          capturas de tus operaciones. Activas solo lo que quieras.
+        </p>
+        <div class="actions">
+          <a class="button primary" data-store-link href="#">Añadir a Chrome</a>
+          <a class="button" href="#funciones">Ver funciones</a>
+        </div>
+        <ul class="facts">
+          <li><span data-icon="check"></span>Gratis</li>
+          <li><span data-icon="check"></span>No recopila datos</li>
+          <li><span data-icon="check"></span>Chrome, Brave, Edge y Opera</li>
+        </ul>
+      </div>
+
+      <div class="hero-demo">
+        <!-- Copia del popup con sus controles reales. Cambia el broker y las funciones para probarlo. -->
+        <div class="popup-demo" id="demo">
+          <div class="bt-header">
+            <img src="../icons/icon.svg" alt="" width="26" height="26">
+            <span class="bt-title">BrokerTune</span>
+            <span class="bt-version" id="version"></span>
+          </div>
+          <div id="demo-brokers"></div>
+          <div id="demo-controls"></div>
+        </div>
+        <p class="demo-note">Pruébalo: es el mismo popup de la extensión.</p>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="gallery-title">
+      <h2 id="gallery-title" class="visually-hidden">Capturas</h2>
+      <div class="gallery">
+        <a href="../store/screenshot-1-quotex.png">
+          <img src="../store/screenshot-1-quotex.png" alt="Vista Solo gráfico y tema oscuro profundo en Quotex" width="1280" height="800" loading="lazy">
+        </a>
+        <a href="../store/screenshot-4-pocket-option-clean.png">
+          <img src="../store/screenshot-4-pocket-option-clean.png" alt="Pocket Option antes y después de la vista Limpia" width="1280" height="800" loading="lazy">
+        </a>
+        <a href="../store/screenshot-2-pocket-option.png">
+          <img src="../store/screenshot-2-pocket-option.png" alt="Vista Solo gráfico en Pocket Option" width="1280" height="800" loading="lazy">
+        </a>
+        <a href="../store/screenshot-5-fullscreen-panel.png">
+          <img src="../store/screenshot-5-fullscreen-panel.png" alt="Panel de BrokerTune en pantalla completa" width="1280" height="800" loading="lazy">
+        </a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="funciones" aria-labelledby="features-title">
+      <header class="section-head">
+        <h2 id="features-title">Funciones</h2>
+        <p>Todo empieza desactivado. Cada broker guarda sus propios ajustes.</p>
+      </header>
+      <div class="features" id="features"></div>
+    </section>
+
+    <section class="section wrap" id="atajos" aria-labelledby="shortcuts-title">
+      <header class="section-head">
+        <h2 id="shortcuts-title">Atajos de teclado</h2>
+        <p>Se activan desde el popup, en el grupo Atajos.</p>
+      </header>
+      <div class="card shortcuts">
+        <div class="shortcut">
+          <span class="keys"><kbd>Ctrl</kbd> + <kbd>1</kbd>–<kbd>9</kbd></span>
+          <span>Abre ese activo de la lista</span>
+        </div>
+        <div class="shortcut">
+          <span class="keys"><kbd>Ctrl</kbd> + <kbd>←</kbd> <kbd>→</kbd></span>
+          <span>Activo anterior o siguiente</span>
+        </div>
+        <div class="shortcut">
+          <span class="keys"><kbd>Alt</kbd> + <kbd>1</kbd>–<kbd>9</kbd></span>
+          <span>5s, 10s, 15s, 30s, 1m, 2m, 3m, 5m y 10m</span>
+        </div>
+        <div class="shortcut">
+          <span class="keys"><kbd>Alt</kbd> + <kbd>←</kbd> <kbd>→</kbd></span>
+          <span>Temporalidad anterior o siguiente</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="novedades" aria-labelledby="news-title">
+      <header class="section-head">
+        <h2 id="news-title">Novedades</h2>
+        <p>Lo nuevo de cada versión. La extensión te avisa con un punto en el icono.</p>
+      </header>
+      <div class="releases" id="releases"></div>
+    </section>
+
+    <section class="section wrap" id="privacidad" aria-labelledby="privacy-title">
+      <header class="section-head">
+        <h2 id="privacy-title">Privacidad</h2>
+        <p>
+          BrokerTune no recopila ni envía datos a ningún servidor, propio ni de terceros. Tus ajustes se guardan solo en
+          tu navegador. No usa código remoto y el código es público en
+          <a href="https://github.com/dagamdev/broker-tune">GitHub</a>.
+        </p>
+      </header>
+      <div class="card permissions">
+        <div class="permission">
+          <code>storage</code>
+          <span>Guardar las funciones activas y el tema de cada broker.</span>
+        </div>
+        <div class="permission">
+          <code>scripting</code>
+          <span>Activarse en las pestañas que ya estaban abiertas al instalarla o actualizarla, sin tener que recargarlas.</span>
+        </div>
+        <div class="permission">
+          <code>quotex.com, qxbroker.com, pocketoption.com</code>
+          <span>Modificar la interfaz de esas páginas. No accede a ningún otro sitio.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" aria-labelledby="faq-title">
+      <header class="section-head">
+        <h2 id="faq-title">Preguntas frecuentes</h2>
+      </header>
+      <div class="faq">
+        <details>
+          <summary>¿Opera por mí o da señales?</summary>
+          <p>No. Solo cambia cómo se ve y se maneja la página del broker. Las decisiones y las operaciones son tuyas.</p>
+        </details>
+        <details>
+          <summary>¿Funciona en la cuenta real y en la demo?</summary>
+          <p>Sí, en las dos: modifica la interfaz, no la cuenta.</p>
+        </details>
+        <details>
+          <summary>¿En qué navegadores funciona?</summary>
+          <p>En Chrome y en los basados en Chromium que instalan desde la Chrome Web Store, como Brave, Edge y Opera.</p>
+        </details>
+        <details>
+          <summary>Algo dejó de funcionar, ¿qué hago?</summary>
+          <p>
+            Los brokers cambian su web a menudo. Abre un
+            <a href="https://github.com/dagamdev/broker-tune/issues">issue en GitHub</a> indicando el broker y la función.
+          </p>
+        </details>
+        <details>
+          <summary>¿Antes se llamaba de otra forma?</summary>
+          <p>Sí, Quotex tools. Es la misma extensión: al actualizar, tus ajustes siguen como los dejaste.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="cta wrap">
+      <img src="../icons/icon.svg" alt="" width="48" height="48">
+      <h2>Prueba BrokerTune</h2>
+      <p>Gratis y sin cuenta. Actívala en tu broker en un minuto.</p>
+      <a class="button primary" data-store-link href="#">Añadir a Chrome</a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>
+        BrokerTune es un proyecto independiente de <a href="https://github.com/dagamdev">Dagamdev</a>. No está afiliado a
+        Quotex ni a Pocket Option, ni respaldado por ellos, y no da consejos de inversión.
+      </p>
+      <p>Operar con opciones binarias es de alto riesgo y puede hacerte perder todo el dinero invertido.</p>
+    </div>
+  </footer>
+</body>
+</html>

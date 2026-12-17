@@ -14,6 +14,7 @@ en el orden de `manifest.json`, y comparten las variables globales.
 | `news/` | Página de novedades y, en `releases.js`, las novedades de cada versión. |
 | `background.js` | Activa la extensión en pestañas ya abiertas, prepara el aviso del cambio de nombre y marca el icono cuando hay novedades. |
 | `store/` | Textos e imágenes de la ficha. No va en el paquete. |
+| `site/` | Web de la extensión, publicada en GitHub Pages por `.github/workflows/pages.yml`. No va en el paquete. |
 
 ## Cómo funciona
 
@@ -151,3 +152,31 @@ No hay pruebas automáticas en el repositorio. En las cuentas demo de los dos br
 
 Si una versión sale mal, el panel permite
 [volver a la anterior](https://developer.chrome.com/docs/webstore/rollback) sin otra revisión.
+
+## Web
+
+Página estática en `site/`, con el mismo estilo que el popup. Reutiliza archivos de la extensión para no repetir datos:
+
+- `ui/styles.css` para los colores y los controles. Como ese archivo revierte los estilos de todo lo que hay dentro de
+  `.bt-ui`, los selectores de `site/styles.css` empiezan por `.site`.
+- `brokers/*/config.js` y `ui/controls.js` para la demo del popup y las tarjetas de funciones. Una función nueva sale
+  sola; si su descripción del popup se queda corta, se puede poner una más larga en `FEATURE_TEXTS` (`site/index.js`).
+- `news/releases.js` para las novedades, y `manifest.json` para la versión.
+
+Los atajos, la privacidad y las preguntas frecuentes están escritos en `site/index.html`: hay que actualizarlos a mano
+si cambian. El enlace de instalación es `STORE_URL`, en `site/index.js`.
+
+Para verla en local, sirve la raíz del repositorio y abre `/site/`:
+
+```powershell
+python -m http.server 8790 --bind 127.0.0.1
+```
+
+### Publicarla
+
+El workflow se ejecuta al subir a `main` cambios en `site/` o en los archivos que usa. Copia la página a la raíz, junto
+a esos archivos con la misma estructura, y cambia las rutas `../` por `./` en `index.html`.
+
+En **Settings → Pages**, el origen es **GitHub Actions** y el dominio propio, `brokertune.dagam.dev`. Ese dominio se
+guarda en los ajustes del repositorio, no en un archivo `CNAME`. Si cambia, hay que cambiar también la URL de
+`og:image` en `site/index.html`.

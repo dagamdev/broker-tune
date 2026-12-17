@@ -72,7 +72,7 @@ Después de cambiar el código, pulsa recargar en la ficha de la extensión. Las
 actualizan solas.
 
 Para saber cómo está hecha, arreglarla cuando un broker cambie o añadir otro, consulta la
-[guía de desarrollo](docs/development.md).
+[guía de desarrollo](docs/development.md). La web de la extensión está en `site/` y se explica en la misma guía.
 
 ## Privacidad y permisos
 
