@@ -1,10 +1,61 @@
+importScripts('news/releases.js')
+
 // Chrome solo carga los content scripts en las páginas que se abren después de instalar la extensión
 chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   if (reason === 'install' || reason === 'update') activateOpenTabs()
+  if (reason !== 'update') return
 
-  // Quien tenía Quotex tools (hasta la 2.x) verá una vez en el popup el aviso del cambio de nombre
-  if (reason === 'update' && parseInt(previousVersion) < 3) chrome.storage.local.set({ 'popup.showRename': true })
+  // Quien tenía Quotex tools (hasta la 2.x) verá una vez en el popup el aviso del cambio de nombre, que ya cuenta lo nuevo
+  if (parseInt(previousVersion) < 3) {
+    chrome.storage.local.set({ 'popup.showRename': true })
+    return
+  }
+
+  const release = getCurrentRelease()
+  if (release && release.version !== previousVersion) {
+    chrome.storage.local.set({ [UNSEEN_NEWS_KEY]: release.version })
+    markIcon()
+  }
 })
+
+// El icono cambiado no se guarda al cerrar el navegador
+chrome.runtime.onStartup.addListener(async () => {
+  const { [UNSEEN_NEWS_KEY]: unseenVersion } = await chrome.storage.local.get(UNSEEN_NEWS_KEY)
+  if (unseenVersion) markIcon()
+})
+
+/**
+ * Añade un punto en la esquina del icono. Es más discreto que el texto del badge, que en 16 px tapa casi todo el icono.
+ */
+async function markIcon () {
+  const imageData = {}
+
+  for (const size of [16, 32]) {
+    const response = await fetch(chrome.runtime.getURL(`icons/icon-${size}.png`))
+    const bitmap = await createImageBitmap(await response.blob())
+    const canvas = new OffscreenCanvas(size, size)
+    const context = canvas.getContext('2d')
+    const radius = size * 0.22
+    const center = size - radius - size * 0.02
+
+    context.drawImage(bitmap, 0, 0, size, size)
+
+    // Borde del color de las velas para que el punto se distinga sobre el fondo menta
+    context.beginPath()
+    context.arc(center, size - center, radius + size * 0.07, 0, Math.PI * 2)
+    context.fillStyle = '#07251a'
+    context.fill()
+
+    context.beginPath()
+    context.arc(center, size - center, radius, 0, Math.PI * 2)
+    context.fillStyle = '#ff5b45'
+    context.fill()
+
+    imageData[size] = context.getImageData(0, 0, size, size)
+  }
+
+  await chrome.action.setIcon({ imageData })
+}
 
 /**
  * Activa la extensión en las pestañas del broker que ya estaban abiertas, sin recargarlas.

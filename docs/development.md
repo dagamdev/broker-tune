@@ -11,7 +11,8 @@ en el orden de `manifest.json`, y comparten las variables globales.
 | `core/` | Lo común dentro de la página: ajustes, atajos, avisos, panel de pantalla completa. |
 | `ui/` | Controles, tooltip, iconos y colores que comparten el popup y la página. |
 | `popup/` | Popup de la extensión. |
-| `background.js` | Activa la extensión en pestañas ya abiertas y prepara el aviso del cambio de nombre. |
+| `news/` | Página de novedades y, en `releases.js`, las novedades de cada versión. |
+| `background.js` | Activa la extensión en pestañas ya abiertas, prepara el aviso del cambio de nombre y marca el icono cuando hay novedades. |
 | `store/` | Textos e imágenes de la ficha. No va en el paquete. |
 
 ## Cómo funciona
@@ -42,6 +43,7 @@ Si cambias un ajuste en otra pestaña, la página lo aplica al volver a ella.
 | `<broker>.theme` | Tema que tenía el broker, para recuperarlo al quitar el oscuro profundo. |
 | `popup.lastBroker` | Último broker elegido en el popup. |
 | `popup.showRename` | Si está, el popup muestra el aviso del cambio de nombre. |
+| `news.unseenVersion` | Versión cuyas novedades no se han visto. Mientras esté, el icono lleva un punto y el popup, un aviso. |
 | `featureStates` y `theme` | De Quotex tools (hasta la 2.x). Se leen si Quotex aún no tiene los nuevos y no se borran, por si hay que volver a esa versión. |
 
 ## Arreglar un broker que cambió su web
@@ -125,10 +127,14 @@ No hay pruebas automáticas en el repositorio. En las cuentas demo de los dos br
 - [ ] El panel sale con F11, con el botón de pantalla completa del broker y al recargar. En Chrome y en Brave.
 - [ ] Al recargar la extensión con la página abierta, nada se duplica.
 - [ ] La consola no muestra errores de la extensión.
+- [ ] Novedades: en la consola del service worker, `chrome.storage.local.set({ 'news.unseenVersion': '<versión>' }); markIcon()`
+      pone el punto en el icono; el aviso del popup abre la página y quita el punto.
 
 ## Publicar una versión
 
-1. Sube `version` en `manifest.json` y haz commit.
+1. Sube `version` en `manifest.json`. Si trae novedades, añádelas al principio de `news/releases.js` con el mismo número:
+   al actualizar, el icono mostrará un punto y el popup, un aviso que lleva a la página de novedades. Las versiones que
+   solo arreglan algo no se añaden, para no avisar por cada cambio pequeño. Haz commit.
 2. Genera el paquete, cambiando el número de versión:
 
    ```powershell

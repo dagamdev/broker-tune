@@ -19,7 +19,7 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 | Ocultar sentimiento | ✓ | ✓ | Oculta la barra con el porcentaje de traders en cada dirección. |
 | Cambiar de activo | ✓ | ✓ | Abre los activos con el teclado. |
 | Cambiar temporalidad | ✓ | ✓ | Cambia la temporalidad del gráfico con el teclado. |
-| Menú de clic derecho | ✓ | ✓ | Herramientas de dibujo, borrar dibujos (Pocket Option) y ajustes del broker sobre el gráfico. |
+| Menú de clic derecho | ✓ | ✓ | Herramientas de dibujo, borrar todos los dibujos y ajustes del broker sobre el gráfico. |
 | Expirar al cierre de vela | ✓ | | Pone la expiración en hora de cierre, para que coincida con el final de la vela de 1 minuto. |
 | Bloquear últimos 30 s | ✓ | | Desactiva comprar y vender en los últimos 30 segundos de la vela de 1 minuto. |
 | Avisar cambio de payout | ✓ | | Avisa cuando cambia el porcentaje de pago del activo abierto. |
@@ -38,6 +38,8 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 
 - **Popup:** al pulsar el icono de la extensión se abre con el broker de la pestaña actual. Arriba se puede cambiar de
   broker. Al pasar el ratón por una función se explica qué hace.
+- **Novedades:** tras una actualización con cambios, el icono muestra un punto y el popup un aviso que abre la página de
+  novedades. También se abre pulsando el número de versión del popup.
 - **Pantalla completa:** como ahí no se ve la barra del navegador, aparece un botón abajo a la derecha que abre los
   mismos controles.
 

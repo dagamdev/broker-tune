@@ -36,7 +36,9 @@ extendBroker('quotex', {
     },
     advancedContextMenu: {
       drawButton: '.NDbAT .NNEiz',
-      drawItem: '.zWTva li.djZO1'
+      drawItem: '.zWTva li.djZO1',
+      // "Delete all", al final del panel de dibujos
+      clearButton: '.NGn4m button'
     },
     tradeScreenshots: {
       // Contiene los lienzos del gráfico, que es lo que se captura

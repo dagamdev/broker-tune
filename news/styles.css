@@ -1,0 +1,131 @@
+body.bt-ui {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--bt-bg);
+}
+
+.bt-ui main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+}
+
+.bt-ui .bt-header {
+  gap: 14px;
+  margin-bottom: 32px;
+
+  h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 650;
+    line-height: 1.2;
+  }
+
+  p {
+    margin: 4px 0 0;
+    color: var(--bt-text-soft);
+  }
+}
+
+#releases {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bt-ui .release {
+  padding: 20px 22px;
+  border: 1px solid var(--bt-border);
+  border-radius: 14px;
+
+  &.current {
+    border-color: var(--bt-accent);
+  }
+
+  > header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 650;
+  }
+
+  time {
+    margin-left: auto;
+    font-size: 13px;
+    color: var(--bt-text-soft);
+  }
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    gap: 14px;
+  }
+
+  h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 3px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 0;
+    color: var(--bt-text-soft);
+    line-height: 1.5;
+  }
+}
+
+.bt-ui .badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--bt-accent);
+  color: var(--bt-on-accent);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.bt-ui .broker {
+  padding: 1px 7px;
+  border: 1px solid var(--bt-border);
+  border-radius: 999px;
+  color: var(--bt-text-soft);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.bt-ui .item-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--bt-surface);
+
+  .bt-icon {
+    width: 18px;
+    height: 18px;
+    color: var(--bt-accent);
+  }
+}
+
+[data-theme="light"] .item-icon .bt-icon {
+  color: var(--bt-up);
+}

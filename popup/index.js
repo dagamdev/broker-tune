@@ -16,7 +16,9 @@ const brokerSegment = document.getElementById('brokers')
 init()
 
 async function init () {
-  document.getElementById('version').textContent = `v${chrome.runtime.getManifest().version}`
+  const versionButton = document.getElementById('version')
+  versionButton.textContent = `v${chrome.runtime.getManifest().version}`
+  versionButton.addEventListener('click', openNews)
   brokerSegment.innerHTML = createSegment('Broker', Object.values(BROKERS), 'broker')
   brokerSegment.addEventListener('click', ({ target }) => {
     const { broker } = target.dataset
@@ -27,12 +29,13 @@ async function init () {
   })
   attachTooltip(document.body)
 
-  const [broker, { [SHOW_RENAME_KEY]: showRename }] = await Promise.all([
+  const [broker, { [SHOW_RENAME_KEY]: showRename, [UNSEEN_NEWS_KEY]: unseenVersion }] = await Promise.all([
     getInitialBroker(),
-    chrome.storage.local.get(SHOW_RENAME_KEY)
+    chrome.storage.local.get([SHOW_RENAME_KEY, UNSEEN_NEWS_KEY])
   ])
 
   await showBroker(broker)
+  if (unseenVersion) showNewsNotice(unseenVersion)
 
   if (showRename) showRenameNotice()
   else settingsView.hidden = false
@@ -94,6 +97,34 @@ function showRenameNotice () {
     renameView.hidden = true
     settingsView.hidden = false
   })
+}
+
+/**
+ * Aviso de que hay novedades. Sale hasta que se abren o se cierra.
+ * @param {string} version
+ */
+function showNewsNotice (version) {
+  const notice = document.getElementById('news')
+  const openButton = document.getElementById('openNews')
+
+  openButton.innerHTML = `<strong>Novedades de la ${version.replace(/\.0$/, '')}</strong><span>Ver qué hay de nuevo</span>${createIcon('arrowRight')}`
+  document.getElementById('closeNews').innerHTML = createIcon('close')
+  notice.hidden = false
+
+  openButton.addEventListener('click', openNews)
+  document.getElementById('closeNews').addEventListener('click', () => {
+    notice.hidden = true
+    markNewsAsSeen()
+  })
+}
+
+/**
+ * Abre la página de novedades en una pestaña nueva.
+ */
+function openNews () {
+  document.getElementById('news').hidden = true
+  // Abrir la pestaña cierra el popup; la propia página de novedades quita la marca al cargar
+  chrome.tabs.create({ url: chrome.runtime.getURL('news/index.html') })
 }
 
 /**

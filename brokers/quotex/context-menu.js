@@ -15,6 +15,7 @@ extendBroker('quotex', {
     isTarget: () => location.pathname.includes('trade'),
     drawTools: DRAW_TOOLS.map(({ icon, name, quotexName }) => ({ icon, name, id: quotexName })),
     selectDrawTool,
+    clearDrawings,
     openSettings: () => toggleQuotexSettings(2)
   }
 })
@@ -33,6 +34,20 @@ async function selectDrawTool (quotexName) {
   getItems().find(item => item.textContent.trim().toLowerCase() === label)?.click()
 
   await findAndClick(drawButton)
+}
+
+/**
+ * Pulsa "Delete all" en el panel de dibujos de Quotex. Si estaba cerrado, lo abre y lo vuelve a cerrar.
+ */
+async function clearDrawings () {
+  const { drawButton, drawItem, clearButton } = selectors.advancedContextMenu
+  const wasOpen = Boolean(document.querySelector(drawItem))
+
+  if (!wasOpen) await findAndClick(drawButton)
+
+  await findAndClick(clearButton, 10)
+
+  if (!wasOpen) await findAndClick(drawButton)
 }
 
 /**

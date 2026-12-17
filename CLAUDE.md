@@ -16,6 +16,9 @@ La arquitectura, cómo añadir funciones o brokers y las comprobaciones antes de
   - Pocket Option sin cuenta: `https://pocketoption.com/en/cabinet/try-demo/` funciona en el navegador integrado.
   - Con cuenta (demo QT): `/en/cabinet/demo-quick-high-low/`. Quotex siempre pide sesión (`/en/demo-trade`). El usuario
     tiene la sesión iniciada en Brave: usar Claude in Chrome.
+- El popup y `news/` se prueban sirviendo la carpeta en `127.0.0.1` con un servidor que inyecte un `chrome` simulado al
+  principio de cada HTML. El puerto 8765 está ocupado en este PC.
+- Recargar la extensión descomprimida lanza `onInstalled` con `update`, pero con la misma versión: no marca novedades.
 - El usuario permite abrir operaciones en las cuentas demo para probar. Nunca en la real.
 - En el navegador integrado el portapapeles está denegado: copiar una captura falla ahí, pero funciona en Brave y Chrome.
 - Un `textContent` con ciertos datos de la página (cookies, tokens) vuelve como `[BLOCKED: ...]` desde
