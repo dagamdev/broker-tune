@@ -22,7 +22,7 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 | Menú de clic derecho | ✓ | ✓ | Herramientas de dibujo, borrar todos los dibujos y ajustes del broker sobre el gráfico. |
 | Expirar al cierre de vela | ✓ | | Pone la expiración en hora de cierre, para que coincida con el final de la vela de 1 minuto. |
 | Bloquear últimos 30 s | ✓ | | Desactiva comprar y vender en los últimos 30 segundos de la vela de 1 minuto. |
-| Avisar cambio de payout | ✓ | | Avisa cuando cambia el porcentaje de pago del activo abierto. |
+| Avisar cambio de payout | ✓ | ✓ | Avisa cuando cambia el porcentaje de pago del activo abierto. |
 | Abrir activo desde avisos | ✓ | | Al hacer clic en una notificación de precio, abre su activo. |
 | Capturas de operaciones | ✓ | ✓ | Guarda una imagen del gráfico al cerrar cada operación, con sus datos, para copiarla desde el clic derecho. |
 
@@ -31,8 +31,9 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 | Teclas | Acción |
 |---|---|
 | `Ctrl` + `1`–`9` | Abre ese activo de la lista |
-| `Ctrl` + `←` / `→` | Activo anterior o siguiente (solo Quotex) |
+| `Ctrl` + `←` / `→` | Activo anterior o siguiente |
 | `Alt` + `1`–`9` | 5s, 10s, 15s, 30s, 1m, 2m, 3m, 5m y 10m |
+| `Alt` + `←` / `→` | Temporalidad anterior o siguiente |
 
 ## Uso
 
@@ -47,7 +48,7 @@ Todo está desactivado al instalarla. Cada broker guarda sus propios ajustes.
 
 - **Oscuro profundo** se apoya en el tema oscuro del broker. Si tienes otro, la extensión abre los ajustes un momento
   para cambiarlo, y vuelve al tuyo al desactivarlo.
-- **Avisar cambio de payout** solo vigila el activo abierto y no funciona con la vista Solo gráfico.
+- **Avisar cambio de payout** solo vigila el activo abierto. En Quotex no funciona con la vista Solo gráfico.
 - **Capturas de operaciones** solo guarda las de la sesión: se borran al recargar la página. Captura solo el gráfico
   (no el saldo) y solo si la pestaña está visible cuando cierra la operación. En Pocket Option, si cierran varias a la
   vez con el panel de operaciones cerrado, se guarda una sola captura con el resultado conjunto.

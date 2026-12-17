@@ -36,21 +36,27 @@ registerBroker({
       group: 'shortcuts',
       name: 'Cambiar de activo',
       icon: 'swap',
-      keys: 'Ctrl  1–9',
-      description: 'Ctrl + número abre ese activo de la barra superior.'
+      keys: 'Ctrl  1–9  ← →',
+      description: 'Ctrl + número abre ese activo de la barra superior. Ctrl + flechas pasa al anterior o al siguiente.'
     },
     timeframeHotkeys: {
       group: 'shortcuts',
       name: 'Cambiar temporalidad',
       icon: 'clock',
-      keys: 'Alt  1–9',
-      description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente.'
+      keys: 'Alt  1–9  ← →',
+      description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente. Alt + flechas pasa a la anterior o a la siguiente.'
     },
     advancedContextMenu: {
       group: 'shortcuts',
       name: 'Menú de clic derecho',
       icon: 'pointer',
       description: 'El clic derecho en el gráfico abre herramientas de dibujo y los ajustes de Pocket Option.'
+    },
+    payoutChangeAlerts: {
+      group: 'trading',
+      name: 'Avisar cambio de payout',
+      icon: 'percent',
+      description: 'Te avisa cuando sube o baja el porcentaje de pago del activo abierto.'
     },
     tradeScreenshots: {
       group: 'trading',

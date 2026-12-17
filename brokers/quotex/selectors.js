@@ -16,7 +16,9 @@ extendBroker('quotex', {
     },
     timeframeHotkeys: {
       menuButton: '.NDbAT .HgaSf',
-      options: '.kCc27.e1H9g .Dy2a9'
+      options: '.kCc27.e1H9g .Dy2a9',
+      // La opción activa tiene esta clase (el botón del menú abierto también)
+      activeOption: '.x666S'
     },
     priceNotificationNavigation: {
       notification: '.JXrnX',

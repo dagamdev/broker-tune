@@ -33,6 +33,23 @@ const RELEASES = [
         brokers: ['Pocket Option']
       },
       {
+        icon: 'percent',
+        title: 'Avisar cambio de payout',
+        description: 'Te avisa cuando sube o baja el porcentaje de pago del activo abierto.',
+        brokers: ['Pocket Option']
+      },
+      {
+        icon: 'clock',
+        title: 'Alt + flechas',
+        description: 'Pasa a la temporalidad anterior o a la siguiente.'
+      },
+      {
+        icon: 'swap',
+        title: 'Ctrl + flechas',
+        description: 'Pasa al activo anterior o al siguiente de la barra de favoritos.',
+        brokers: ['Pocket Option']
+      },
+      {
         icon: 'eraser',
         title: 'Borrar todos los dibujos',
         description: 'Nueva opción del menú de clic derecho.',

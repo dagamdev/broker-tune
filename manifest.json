@@ -76,6 +76,7 @@
         "brokers/pocket-option/config.js",
         "brokers/pocket-option/selectors.js",
         "brokers/pocket-option/handlers.js",
+        "brokers/pocket-option/page-events.js",
         "brokers/pocket-option/context-menu.js",
         "brokers/pocket-option/trades.js",
         "ui/icons.js",

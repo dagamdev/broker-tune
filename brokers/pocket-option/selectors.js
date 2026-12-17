@@ -13,7 +13,14 @@ extendBroker('pocket-option', {
     },
     timeframeHotkeys: {
       menuButton: '.items__link.items__link--chart-type',
-      options: '.time-frames-block .list-links li a'
+      options: '.time-frames-block .list-links li a',
+      // El padre de la opción activa
+      activeOption: 'li.active'
+    },
+    payoutChangeAlerts: {
+      assetName: '.current-symbol',
+      // El número, sin el símbolo %, es un texto que Pocket Option cambia sin rehacer el elemento
+      payout: '.block--payout .value__val-start'
     },
     advancedContextMenu: {
       // Página de operar, donde el clic derecho abre el menú

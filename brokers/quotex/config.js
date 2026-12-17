@@ -44,8 +44,8 @@ registerBroker({
       group: 'shortcuts',
       name: 'Cambiar temporalidad',
       icon: 'clock',
-      keys: 'Alt  1–9',
-      description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente.'
+      keys: 'Alt  1–9  ← →',
+      description: 'Alt + 1 pone 5 segundos, Alt + 2 pone 10 segundos, y así sucesivamente. Alt + flechas pasa a la anterior o a la siguiente.'
     },
     advancedContextMenu: {
       group: 'shortcuts',

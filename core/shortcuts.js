@@ -39,20 +39,48 @@ function handleAssetShortcut (ev) {
 }
 
 /**
- * Alt + número cambia la temporalidad. Si el menú está cerrado, antes lo abre.
+ * Alt + número cambia la temporalidad; Alt + flecha pasa a la anterior o a la siguiente. Si el menú está cerrado,
+ * antes lo abre.
  * @param {KeyboardEvent} ev
  */
 async function handleTimeframeShortcut (ev) {
-  if (!isIndexKey(ev)) return
+  const step = { ArrowLeft: -1, ArrowRight: 1 }[ev.key]
+  if (!step && !isIndexKey(ev)) return
 
+  // También evita que Alt + flecha vuelva a la página anterior del navegador
   ev.preventDefault()
 
-  const { menuButton, options } = selectors.timeframeHotkeys
-  const index = +ev.key - 1
-  const timeframe = await findAndClick(options, 1, index)
+  const { menuButton, options, activeOption } = selectors.timeframeHotkeys
+  const wasOpen = Boolean(document.querySelector(options))
 
-  if (!timeframe) {
+  if (!wasOpen) {
     await findAndClick(menuButton)
-    await findAndClick(options, 30, index)
+    if (!await findElement(options, 30)) return
   }
+
+  const timeframes = [...document.querySelectorAll(options)]
+  // Solo la opción o su padre directo: en Quotex el botón del menú, que contiene las opciones, usa la misma clase
+  const activeIndex = timeframes.findIndex(option => option.matches(activeOption) || option.parentElement.matches(activeOption))
+
+  // Con flechas, en los extremos se queda donde está
+  const index = step ? Math.min(Math.max(activeIndex + step, 0), timeframes.length - 1) : +ev.key - 1
+  if (!step || activeIndex >= 0) timeframes[index]?.click()
+
+  if (!wasOpen) await closeTimeframeMenu()
+}
+
+/**
+ * Cierra el menú de temporalidades si sigue abierto. Pocket Option lo cierra al pulsar fuera; Quotex, con su botón.
+ */
+async function closeTimeframeMenu () {
+  const { menuButton, options } = selectors.timeframeHotkeys
+  const isOpen = async () => {
+    await new Promise(resolve => setTimeout(resolve, 100))
+    return Boolean(document.querySelector(options))
+  }
+
+  if (!await isOpen()) return
+  document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))
+
+  if (await isOpen()) document.querySelector(menuButton)?.click()
 }

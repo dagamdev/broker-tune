@@ -4,12 +4,21 @@ extendBroker('pocket-option', {
     return className.match(/(?:^|\s)theme-(\S+)/)?.[1] ?? activeBroker.defaultTheme
   },
 
+  isActiveAsset (asset) {
+    return asset.classList.contains('assets-favorites-item--active')
+  },
+
   // Se ejecutan al activar o desactivar cada función, y también al cargar la página.
   handlers: {
     // El modo oscuro profundo se apoya en el tema oscuro de Pocket Option
     async deepDarkMode (newState, oldState) {
       if (newState) await selectPocketTheme('dark-blue')
       else if (oldState) await selectPocketTheme(theme)
+    },
+
+    payoutChangeAlerts (newState) {
+      if (newState) lastPayout = readPocketPayout()
+      else removeNotificationsContainer()
     }
   }
 })
