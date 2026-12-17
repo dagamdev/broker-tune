@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "BrokerTune",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "description": "Mejora la interfaz de Quotex y Pocket Option: vistas limpias, tema oscuro profundo, atajos de teclado y más.",
   "permissions": [
     "scripting",
