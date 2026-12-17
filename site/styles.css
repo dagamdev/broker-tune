@@ -196,6 +196,22 @@
   margin-top: 30px;
 }
 
+/* Aviso según el navegador, bajo el botón de instalar */
+.site .install-note {
+  max-width: 34em;
+  margin-top: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--bt-border);
+  border-radius: 10px;
+  background: var(--bt-surface);
+  color: var(--bt-text-soft);
+  font-size: 14px;
+}
+
+.site .cta .install-note {
+  margin-top: 4px;
+}
+
 .site .facts {
   display: flex;
   flex-wrap: wrap;

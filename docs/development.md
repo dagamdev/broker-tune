@@ -166,6 +166,12 @@ Página estática en `site/`, con el mismo estilo que el popup. Reutiliza archiv
 Los atajos, la privacidad y las preguntas frecuentes están escritos en `site/index.html`: hay que actualizarlos a mano
 si cambian. El enlace de instalación es `STORE_URL`, en `site/index.js`.
 
+El botón de instalar cambia según el navegador (`detectBrowser`): «Añadir a Brave», «Añadir a Edge»… Brave se
+reconoce por `navigator.brave`, porque se presenta como Chrome; Edge y Opera, por `userAgentData` o el user agent. En
+Edge y Opera sale debajo un aviso con el paso extra que piden. En móvil, Firefox o Safari, que no pueden instalarla, el
+botón pasa a «Ver en la Chrome Web Store» con un aviso. Para probar otro navegador, `detectBrowser` acepta un
+`navigator` simulado.
+
 Para verla en local, sirve la raíz del repositorio y abre `/site/`:
 
 ```powershell

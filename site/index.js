@@ -38,6 +38,8 @@ document.querySelectorAll('[data-store-link]').forEach(link => {
   link.href = STORE_URL
 })
 
+detectBrowser().then(showInstallOption)
+
 document.querySelectorAll('[data-icon]').forEach(element => {
   element.outerHTML = createIcon(element.dataset.icon)
 })
@@ -46,6 +48,66 @@ renderDemo()
 renderFeatures()
 renderReleases()
 showVersion()
+
+/**
+ * @typedef {Object} BrowserInfo
+ * @property {'chrome' | 'brave' | 'edge' | 'opera' | 'chromium' | 'mobile' | 'other'} id `chromium` es uno basado en
+ * Chromium que no se reconoce (Vivaldi, Arc…): puede instalarla, pero no se sabe su nombre.
+ * @property {string} [name]
+ */
+
+/**
+ * Identifica el navegador para adaptar el botón de instalar. Por defecto lee el del usuario; se le puede pasar otro
+ * `navigator` para probarlo.
+ * @param {Navigator} [nav]
+ * @returns {Promise<BrowserInfo>}
+ */
+async function detectBrowser (nav = navigator) {
+  const userAgent = nav.userAgent
+  const brands = (nav.userAgentData?.brands ?? []).map(({ brand }) => brand)
+
+  // En móvil ningún navegador instala extensiones de la Chrome Web Store
+  if (nav.userAgentData?.mobile ?? /Android|iPhone|iPad|Mobile/.test(userAgent)) return { id: 'mobile' }
+
+  // Brave se presenta como Chrome; solo lo delata su propia API
+  if (await nav.brave?.isBrave?.().catch(() => false)) return { id: 'brave', name: 'Brave' }
+  if (brands.includes('Microsoft Edge') || /Edg\//.test(userAgent)) return { id: 'edge', name: 'Edge' }
+  if (brands.some(brand => brand.startsWith('Opera')) || /OPR\//.test(userAgent)) return { id: 'opera', name: 'Opera' }
+  if (brands.includes('Google Chrome')) return { id: 'chrome', name: 'Chrome' }
+
+  // userAgentData solo existe en navegadores basados en Chromium (Firefox y Safari no lo tienen)
+  if (brands.includes('Chromium')) return { id: 'chromium' }
+  if (!nav.userAgentData && /Chrome\//.test(userAgent) && !/Firefox\/|FxiOS/.test(userAgent)) return { id: 'chrome', name: 'Chrome' }
+
+  return { id: 'other' }
+}
+
+/**
+ * Cambia el texto de los botones de instalar y, si hace falta, añade un aviso debajo.
+ * @param {BrowserInfo} browser
+ */
+function showInstallOption ({ id, name }) {
+  const notes = {
+    edge: 'Edge te pedirá permitir extensiones de otras tiendas: acéptalo para poder instalarla.',
+    opera: 'En Opera, instala antes <a href="https://addons.opera.com/extensions/details/install-chrome-extensions/">Install Chrome Extensions</a>.',
+    mobile: 'Las extensiones solo funcionan en el ordenador. Ábrela en Chrome, Brave, Edge u Opera.',
+    other: 'Tu navegador no admite extensiones de la Chrome Web Store. Ábrela en Chrome, Brave, Edge u Opera.'
+  }
+
+  // Sin poder instalarla, el botón lleva a la ficha igualmente, para guardarla o compartirla
+  const label = name
+    ? `Añadir a ${name}`
+    : id === 'chromium' ? 'Añadir al navegador' : 'Ver en la Chrome Web Store'
+
+  document.querySelectorAll('[data-store-link]').forEach(link => {
+    link.textContent = label
+  })
+
+  document.querySelectorAll('[data-install-note]').forEach(note => {
+    note.innerHTML = notes[id] ?? ''
+    note.hidden = !notes[id]
+  })
+}
 
 /**
  * Popup de demostración, con los controles reales y los ajustes guardados solo en memoria.
