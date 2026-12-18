@@ -107,14 +107,24 @@ Esta extensión es una herramienta independiente diseñada para mejorar la exper
 
 ## Imágenes
 
-La tienda admite cinco capturas como máximo.
+La tienda admite cinco capturas como máximo. La web usa las cuatro primeras.
+
+Las capturas se componen con `source/slides.html` a partir de los recortes de pantalla de `source/`. Para cambiar un
+texto o un recorte, edita esos archivos y genéralas de nuevo con Chrome sin ventana:
+
+```powershell
+.\store\source\render.ps1
+```
+
+Los recortes vienen de capturas de la pantalla completa en Brave, con la extensión descomprimida y las cuentas demo:
+sin la barra de pestañas, la de tareas ni la cabecera de Pocket Option, donde sale la foto de perfil.
 
 | Archivo | Uso |
 |---|---|
-| `screenshot-1-quotex.png` | Captura, 1280×800 |
-| `screenshot-2-pocket-option.png` | Captura, 1280×800 |
-| `screenshot-3-functions.png` | Captura, 1280×800 |
-| `screenshot-4-pocket-option-clean.png` | Captura, 1280×800 |
-| `screenshot-5-fullscreen-panel.png` | Captura, 1280×800 |
+| `screenshot-1-quotex-popup.png` | Captura, 1280×800: Quotex con el popup abierto |
+| `screenshot-2-pocket-option-clean.png` | Captura, 1280×800: Pocket Option antes y después |
+| `screenshot-3-context-menu.png` | Captura, 1280×800: menú de clic derecho |
+| `screenshot-4-fullscreen-panel.png` | Captura, 1280×800: panel en pantalla completa |
+| `screenshot-5-popups.png` | Captura, 1280×800: popups de los dos brokers |
 | `promo-tile.png` | Imagen promocional pequeña, 440×280 |
 | `../icons/icon-128.png` | Icono de la tienda |

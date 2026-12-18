@@ -3,7 +3,7 @@
 Extensión para Chrome, Brave y otros navegadores basados en Chromium que mejora la interfaz de **Quotex** y
 **Pocket Option**: vistas sin distracciones, un tema más oscuro, atajos de teclado y avisos. Antes se llamaba Quotex tools.
 
-![Popup de BrokerTune en Quotex y en Pocket Option](store/screenshot-3-functions.png)
+![Quotex con la vista Solo gráfico y el popup de BrokerTune abierto](store/screenshot-1-quotex-popup.png)
 
 No opera por ti, no da señales y no recopila datos.
 
