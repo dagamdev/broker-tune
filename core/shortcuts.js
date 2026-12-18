@@ -50,23 +50,36 @@ async function handleTimeframeShortcut (ev) {
   // También evita que Alt + flecha vuelva a la página anterior del navegador
   ev.preventDefault()
 
-  const { menuButton, options, activeOption } = selectors.timeframeHotkeys
+  const { options, activeOption } = selectors.timeframeHotkeys
   const wasOpen = Boolean(document.querySelector(options))
 
   if (!wasOpen) {
-    await findAndClick(menuButton)
-    if (!await findElement(options, 30)) return
+    const button = await findChecked('timeframeHotkeys.menuButton', { attempts: 4 })
+    button?.click()
+    if (!button || !await findTimeframeOptions()) return
   }
 
   const timeframes = [...document.querySelectorAll(options)]
   // Solo la opción o su padre directo: en Quotex el botón del menú, que contiene las opciones, usa la misma clase
   const activeIndex = timeframes.findIndex(option => option.matches(activeOption) || option.parentElement.matches(activeOption))
+  reportSelector('timeframeHotkeys', 'timeframeHotkeys.activeOption', activeIndex >= 0)
 
   // Con flechas, en los extremos se queda donde está
   const index = step ? Math.min(Math.max(activeIndex + step, 0), timeframes.length - 1) : +ev.key - 1
   if (!step || activeIndex >= 0) timeframes[index]?.click()
 
   if (!wasOpen) await closeTimeframeMenu()
+}
+
+/**
+ * Espera a que aparezcan las opciones del menú de temporalidades. Si el broker solo las muestra con velas y el gráfico
+ * es de línea, no es un fallo y no se anota.
+ */
+async function findTimeframeOptions () {
+  const { options, timeframeLabel } = selectors.timeframeHotkeys
+  if (timeframeLabel && !document.querySelector(timeframeLabel)) return findElement(options, 6)
+
+  return findChecked('timeframeHotkeys.options')
 }
 
 /**

@@ -1,0 +1,12 @@
+{
+  "name": "brokertune-monitor",
+  "private": true,
+  "type": "module",
+  "description": "Comprueba que los selectores de BrokerTune siguen existiendo en Quotex y Pocket Option.",
+  "scripts": {
+    "check": "node check.js"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0"
+  }
+}

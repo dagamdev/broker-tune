@@ -15,7 +15,9 @@ extendBroker('pocket-option', {
       menuButton: '.items__link.items__link--chart-type',
       options: '.time-frames-block .list-links li a',
       // El padre de la opción activa
-      activeOption: 'li.active'
+      activeOption: 'li.active',
+      // Temporalidad junto al botón. Solo existe con velas: con el gráfico de línea, el menú no tiene temporalidades
+      timeframeLabel: '.items__link--chart-type .counter'
     },
     payoutChangeAlerts: {
       assetName: '.current-symbol',
@@ -59,5 +61,21 @@ extendBroker('pocket-option', {
       dealAsset: ':scope > div > a',
       dealDirectionUp: '.fa-arrow-up'
     }
+  },
+  // Lo que debe estar siempre en la página de operar. Si falta algo, el popup marca la función (core/health.js) y el
+  // monitor avisa. Los menús y avisos no están siempre, así que se comprueban al usarlos.
+  // La demo sin cuenta (try-demo) no tiene menú de usuario ni favoritos, así que ahí no se comprueba
+  isCheckedPage: () => !location.pathname.includes('try-demo'),
+  checks: {
+    deepDarkMode: ['profileMenu.menuButton'],
+    // La barra de favoritos, porque puede no tener ningún activo
+    keyboardShortcuts: ['.assets-favorites-list__in'],
+    timeframeHotkeys: ['timeframeHotkeys.menuButton'],
+    advancedContextMenu: [
+      'advancedContextMenu.tradeRoom', 'advancedContextMenu.drawButton', 'chartInfo.scope', 'chartInfo.chart',
+      'chartInfo.assetName', 'chartInfo.payout'
+    ],
+    payoutChangeAlerts: ['payoutChangeAlerts.assetName', 'payoutChangeAlerts.payout'],
+    tradeScreenshots: ['chartInfo.chart']
   }
 })

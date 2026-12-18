@@ -25,29 +25,31 @@ extendBroker('quotex', {
  * @param {string} quotexName
  */
 async function selectDrawTool (quotexName) {
-  const { drawButton, drawItem } = selectors.advancedContextMenu
-  const getItems = () => [...document.querySelectorAll(drawItem)]
+  const { drawButton } = selectors.advancedContextMenu
   const label = (await getDrawLabel(quotexName)).toLowerCase()
+  const wasOpen = Boolean(document.querySelector(selectors.advancedContextMenu.drawItem))
 
-  if (!getItems().length) await findAndClick(drawButton)
+  if (!wasOpen) (await findChecked('advancedContextMenu.drawButton', { attempts: 4 }))?.click()
 
-  getItems().find(item => item.textContent.trim().toLowerCase() === label)?.click()
+  await findChecked('advancedContextMenu.drawItem')
+  const items = [...document.querySelectorAll(selectors.advancedContextMenu.drawItem)]
+  items.find(item => item.textContent.trim().toLowerCase() === label)?.click()
 
-  await findAndClick(drawButton)
+  document.querySelector(drawButton)?.click()
 }
 
 /**
  * Pulsa "Delete all" en el panel de dibujos de Quotex. Si estaba cerrado, lo abre y lo vuelve a cerrar.
  */
 async function clearDrawings () {
-  const { drawButton, drawItem, clearButton } = selectors.advancedContextMenu
+  const { drawButton, drawItem } = selectors.advancedContextMenu
   const wasOpen = Boolean(document.querySelector(drawItem))
 
-  if (!wasOpen) await findAndClick(drawButton)
+  if (!wasOpen) (await findChecked('advancedContextMenu.drawButton', { attempts: 4 }))?.click()
 
-  await findAndClick(clearButton, 10)
+  ;(await findChecked('advancedContextMenu.clearButton'))?.click()
 
-  if (!wasOpen) await findAndClick(drawButton)
+  if (!wasOpen) document.querySelector(drawButton)?.click()
 }
 
 /**

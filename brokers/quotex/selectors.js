@@ -67,5 +67,18 @@ extendBroker('quotex', {
       dealPayout: '.lCITV',
       dealDirectionUp: '.icon-arrow-up-circle'
     }
+  },
+  // Lo que debe estar siempre en la página de operar. Si falta algo, el popup marca la función (core/health.js) y el
+  // monitor avisa. Los menús y avisos no están siempre, así que se comprueban al usarlos.
+  checks: {
+    deepDarkMode: ['sidebarButtons'],
+    keyboardShortcuts: ['keyboardShortcuts.openAssets'],
+    timeframeHotkeys: ['timeframeHotkeys.menuButton'],
+    advancedContextMenu: ['advancedContextMenu.drawButton', 'chartInfo.chart', 'chartInfo.assetName', 'chartInfo.payout'],
+    expirationByCandle: ['expirationByCandle.input', 'expirationByCandle.modeButton'],
+    blockLast30sOfCandle: ['blockLast30sOfCandle.tradeButton', 'blockLast30sOfCandle.timer'],
+    payoutChangeAlerts: ['payoutChangeAlerts.activeAssetName', 'payoutChangeAlerts.activeAssetPayout'],
+    priceNotificationNavigation: ['priceNotificationNavigation.openAsset'],
+    tradeScreenshots: ['chartInfo.chart']
   }
 })

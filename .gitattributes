@@ -6,3 +6,5 @@ README.md export-ignore
 CLAUDE.md export-ignore
 site export-ignore
 .github export-ignore
+monitor export-ignore
+.gitignore export-ignore

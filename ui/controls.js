@@ -14,7 +14,7 @@ const FEATURE_GROUPS = [
  * @param {Broker} broker
  * @param {(changes: Record<string, boolean>) => void} onChange Recibe solo las funciones que cambian
  */
-function createControls ({ features }, onChange) {
+function createControls ({ name: brokerName, features }, onChange) {
   const entries = Object.entries(features).map(([id, feature]) => ({ id, ...feature }))
   const views = entries.filter(({ group }) => group === 'view')
 
@@ -56,8 +56,11 @@ function createControls ({ features }, onChange) {
 
   return {
     element,
-    /** @param {Record<string, boolean>} newStates */
-    render (newStates) {
+    /**
+     * @param {Record<string, boolean>} newStates
+     * @param {Record<string, string[]>} [issues] Funciones con selectores que faltan (`core/health.js`)
+     */
+    render (newStates, issues = {}) {
       states = newStates
       const activeView = getActiveView()
 
@@ -69,9 +72,15 @@ function createControls ({ features }, onChange) {
         const { feature } = button.dataset
         const included = isIncludedInView(feature)
 
+        const broken = Boolean(issues[feature]?.length)
+        const warning = `Puede no funcionar: ${brokerName} cambió su página. Se arreglará en una actualización.`
+
         button.setAttribute('aria-checked', included || Boolean(states[feature]))
         button.setAttribute('aria-disabled', included)
-        button.dataset.tip = included ? 'La vista elegida ya incluye esta función.' : features[feature].description
+        button.querySelector('.bt-warning').hidden = !broken
+        button.dataset.tip = included
+          ? 'La vista elegida ya incluye esta función.'
+          : broken ? `${warning}\n\n${features[feature].description}` : features[feature].description
       })
     }
   }
@@ -98,6 +107,7 @@ function createSwitch ({ id, name, icon, keys }) {
   return `<button type="button" class="bt-row" role="switch" data-feature="${id}">
     ${createIcon(icon)}
     <span class="bt-row-name">${name}</span>
+    <span class="bt-warning" hidden>${createIcon('warning')}</span>
     ${keys ? `<span class="bt-keys">${keys}</span>` : ''}
     <span class="bt-switch"></span>
   </button>`

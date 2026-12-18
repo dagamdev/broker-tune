@@ -55,7 +55,8 @@ async function selectQuotexTheme (position) {
   if (await findAndClick(themeOptions, 1, position)) return true
 
   const button = await toggleQuotexSettings()
-  await findAndClick(themeOptions, undefined, position)
+  const option = await findChecked('deepDarkMode.themeOptions', { attempts: 10, index: position })
+  option?.click()
   button?.click()
 
   return false

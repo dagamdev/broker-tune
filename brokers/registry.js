@@ -23,6 +23,10 @@
  * Partes que solo se cargan en la página del broker. Todas son opcionales menos `selectors`.
  * @typedef {Object} BrokerContent
  * @property {Record<string, any>} selectors
+ * @property {Record<string, string[]>} [checks] Por función, los selectores que deben existir siempre en la página de
+ * operar (ver `resolveSelector`). Los de menús y avisos no van aquí: se comprueban al usarlos.
+ * @property {() => boolean} [isCheckedPage] Si en esta página se comprueban los `checks`. Por defecto, en todas las que
+ * tienen gráfico.
  * @property {Record<string, (newState: boolean, oldState: boolean) => void | Promise<void>>} [handlers]
  * @property {(className: string) => string} [parseTheme] Obtiene el tema a partir de las clases de <html>.
  * @property {(asset: Element) => boolean} [isActiveAsset] Necesario para cambiar de activo con las flechas.
@@ -79,4 +83,18 @@ function getBrokerByHostname (hostname) {
  */
 function getBrokerTabPatterns (broker) {
   return broker.hosts.map(host => `*://*.${host}/*`)
+}
+
+/**
+ * Convierte una entrada de `checks` en un selector CSS. Puede ser una ruta dentro de `selectors`
+ * (`timeframeHotkeys.menuButton`) o, si empieza por `.`, `#` o `[`, un selector escrito tal cual.
+ * @param {Record<string, any>} selectors
+ * @param {string} path
+ * @returns {string | undefined}
+ */
+function resolveSelector (selectors, path) {
+  if (/^[.#[]/.test(path)) return path
+
+  const value = path.split('.').reduce((node, key) => node?.[key], selectors)
+  return typeof value === 'string' ? value : undefined
 }

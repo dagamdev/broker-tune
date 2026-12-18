@@ -36,6 +36,7 @@ function start () {
   // Al recargar en pantalla completa no hay ningún cambio que avise
   initialize().then(updatePanelVisibility)
   startObservers(signal)
+  startHealthCheck()
   document.addEventListener('keydown', keydownEvent, { signal })
 }
 

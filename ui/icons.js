@@ -21,7 +21,8 @@ const ICONS = {
   ray: 'M4 20L20 4M20 11V4h-7M6 20a2 2 0 1 1-4 0 2 2 0 0 1 4 0z',
   fibonacci: 'M3 4h18M3 10h18M3 14.5h18M3 20h18',
   eraser: 'M10 20h10M14.5 4.5l5 5L10 19H6l-2.5-2.5zM9 10l5 5',
-  camera: 'M4 8h3l2-3h6l2 3h3v11H4zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z'
+  camera: 'M4 8h3l2-3h6l2 3h3v11H4zM15.5 13a3.5 3.5 0 1 1-7 0 3.5 3.5 0 0 1 7 0z',
+  warning: 'M12 3.5L2.5 20h19zM12 10v4.5M12 17.5v.01'
 }
 
 /**

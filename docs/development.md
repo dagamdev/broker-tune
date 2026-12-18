@@ -15,6 +15,7 @@ en el orden de `manifest.json`, y comparten las variables globales.
 | `background.js` | Activa la extensión en pestañas ya abiertas, prepara el aviso del cambio de nombre y marca el icono cuando hay novedades. |
 | `store/` | Textos e imágenes de la ficha. No va en el paquete. |
 | `site/` | Web de la extensión, publicada en GitHub Pages por `.github/workflows/pages.yml`. No va en el paquete. |
+| `monitor/` | Script que revisa los selectores en los dos brokers y avisa si alguno cambió. No va en el paquete. |
 
 ## Cómo funciona
 
@@ -45,6 +46,7 @@ Si cambias un ajuste en otra pestaña, la página lo aplica al volver a ella.
 | `popup.lastBroker` | Último broker elegido en el popup. |
 | `popup.showRename` | Si está, el popup muestra el aviso del cambio de nombre. |
 | `news.unseenVersion` | Versión cuyas novedades no se han visto. Mientras esté, el icono lleva un punto y el popup, un aviso. |
+| `<broker>.health` | Selectores que faltan, por función, y la versión que los comprobó. Al actualizar se descartan. |
 | `featureStates` y `theme` | De Quotex tools (hasta la 2.x). Se leen si Quotex aún no tiene los nuevos y no se borran, por si hay que volver a esa versión. |
 
 ## Arreglar un broker que cambió su web
@@ -52,11 +54,52 @@ Si cambias un ajuste en otra pestaña, la página lo aplica al volver a ella.
 Es el mantenimiento más habitual. Quotex usa clases generadas, como `.NDbAT`, que cambian sin aviso; Pocket Option usa
 nombres legibles.
 
-1. Comprueba qué función falla y busca sus clases en `brokers/<broker>/selectors.js` y `styles.css`.
+### Cómo te enteras
+
+- **El monitor** (`monitor/`) abre Pocket Option en tu PC, comprueba todos los selectores y muestra una notificación
+  de Windows con los que faltan. Quotex no entra: su Cloudflare no deja pasar al Chrome automatizado, y no se intenta
+  saltar.
+- **La extensión** comprueba, al cargar la página de operar, los selectores de `checks` (en `selectors.js`), que deben
+  estar siempre. Los de menús se comprueban al usarlos con `findChecked` y `reportSelector` (`core/health.js`). Lo que
+  falta se guarda en `<broker>.health`: el icono lleva un "!" (`background.js`) y el popup y el panel marcan esa función
+  con ⚠️. También sale en la consola como `BrokerTune: "<función>" no encuentra …`. No se envía nada fuera del
+  navegador. Es la forma de enterarse de los cambios de Quotex: basta con abrirlo con la extensión instalada.
+- Los avisos de operaciones cerradas no se pueden comprobar: no salen hasta que cierra una operación.
+
+### Monitor
+
+Necesita Node y el Chrome instalado (`CHROME_PATH` si está en otra ruta). No hace falta iniciar sesión: usa la demo QT
+de Pocket Option como invitado, con un perfil de Chrome propio (`monitor/.profile`).
+
+```powershell
+cd monitor
+pnpm install
+pnpm check
+```
+
+Abre una ventana visible durante un minuto (`--headless` la oculta). Comprueba:
+
+1. Los selectores de `checks`.
+2. Los menús de `BROKER_SETTINGS.probes` (`monitor/config.js`): los abre, mira lo que hay dentro y los cierra. No opera.
+3. Los selectores de `styles.css`. Si alguno solo existe a veces (un menú abierto, un aviso), añádelo a `cssOptional`.
+
+Deja un informe en `monitor/reports/` y, si falta algo, muestra la notificación. Otras opciones:
+
+- `--break=<id>:<ruta>` rompe un selector a propósito para probar el aviso.
+- `--keep-open` deja la ventana abierta al terminar. Si el gráfico de esa demo pasa a ser de línea, el menú de
+  temporalidades sale "sin comprobar": ábrelo así y ponlo en velas.
+- `--broker=quotex` lo intenta con Quotex, que normalmente acaba en la verificación de Cloudflare.
+
+Para que se ejecute solo cada día, crea una tarea en el Programador de tareas de Windows que ejecute `pnpm check` en
+la carpeta `monitor` con tu usuario iniciado (abre una ventana).
+
+### Arreglarlo
+
+1. Busca la función en el informe del monitor, en la consola o en `brokers/<broker>/selectors.js` y `styles.css`.
 2. En la cuenta demo, abre la consola y mira cuántos elementos encuentra cada selector:
    `document.querySelectorAll('<selector>').length`. Algunos solo existen con su menú abierto.
 3. Cambia las clases que ya no existan.
-4. Recarga la extensión y prueba la función activándola y desactivándola.
+4. Recarga la extensión y prueba la función activándola y desactivándola. `pnpm check` debe quedar sin fallos.
 
 Si cambió el dominio, hay que añadirlo en `hosts` (`config.js`) y, en `manifest.json`, en `host_permissions` y en
 `matches`. Chrome puede desactivar la extensión hasta que cada usuario acepte el sitio nuevo.
@@ -69,6 +112,8 @@ Si cambió el dominio, hay que añadirlo en `hosts` (`config.js`) y, en `manifes
 3. Si necesita código, añade una función con el mismo nombre en `handlers`. También se ejecuta al cargar la página, con
    el estado guardado, así que debe poder repetirse sin efectos raros.
 4. Si el icono no existe, añádelo en `ui/icons.js`.
+5. Añade a `checks`, en `selectors.js`, los selectores que deben estar siempre en la página de operar. Si usa menús,
+   búscalos con `findChecked` y añade al monitor un `probe` que los abra.
 
 No cambies el nombre interno de una función publicada: es la clave con la que se guarda el ajuste de cada usuario.
 
@@ -132,6 +177,7 @@ No hay pruebas automáticas en el repositorio. En las cuentas demo de los dos br
 - [ ] El panel sale con F11, con el botón de pantalla completa del broker y al recargar. En Chrome y en Brave.
 - [ ] Al recargar la extensión con la página abierta, nada se duplica.
 - [ ] La consola no muestra errores de la extensión.
+- [ ] `pnpm check`, en `monitor/`, termina sin fallos y ninguna función sale con ⚠️ en el popup.
 - [ ] Novedades: en la consola del service worker, `chrome.storage.local.set({ 'news.unseenVersion': '<versión>' }); markIcon()`
       pone el punto en el icono; el aviso del popup abre la página y quita el punto.
 

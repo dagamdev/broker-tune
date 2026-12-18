@@ -55,6 +55,7 @@
         "core/context-menu.js",
         "core/panel.js",
         "core/features.js",
+        "core/health.js",
         "core/shortcuts.js",
         "core/observers.js",
         "core/main.js"
@@ -93,6 +94,7 @@
         "core/context-menu.js",
         "core/panel.js",
         "core/features.js",
+        "core/health.js",
         "core/shortcuts.js",
         "core/observers.js",
         "core/main.js"

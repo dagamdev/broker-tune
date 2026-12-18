@@ -59,12 +59,12 @@ async function getInitialBroker () {
  * @param {Broker} broker
  */
 async function showBroker (broker) {
-  const settings = await loadSettings(broker.id)
+  const [settings, issues] = await Promise.all([loadSettings(broker.id), loadSelectorIssues(broker.id)])
   const theme = settings.theme ?? broker.defaultTheme
   let featureStates = settings.featureStates
 
   const render = () => {
-    controls.render(featureStates)
+    controls.render(featureStates, issues)
     document.body.dataset.theme = theme === 'light' && !featureStates.deepDarkMode ? 'light' : 'dark'
   }
 

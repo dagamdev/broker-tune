@@ -18,6 +18,13 @@ chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
   }
 })
 
+// Si un broker cambió su página y alguna función ya no encuentra lo que necesita (core/health.js), el icono lleva un "!"
+// para que se note sin abrir el popup. Se revisa cada vez que arranca el service worker y cuando cambia.
+updateHealthBadge()
+chrome.storage.onChanged.addListener((changes, area) => {
+  if (area === 'local' && Object.keys(changes).some(key => key.endsWith('.health'))) updateHealthBadge()
+})
+
 // El icono cambiado no se guarda al cerrar el navegador
 chrome.runtime.onStartup.addListener(async () => {
   const { [UNSEEN_NEWS_KEY]: unseenVersion } = await chrome.storage.local.get(UNSEEN_NEWS_KEY)
@@ -55,6 +62,26 @@ async function markIcon () {
   }
 
   await chrome.action.setIcon({ imageData })
+}
+
+/**
+ * Pone o quita el "!" del icono según los selectores que faltan en cada broker. Solo cuenta lo comprobado con esta
+ * versión: al actualizar puede venir el arreglo.
+ */
+async function updateHealthBadge () {
+  const version = chrome.runtime.getManifest().version
+  const data = await chrome.storage.local.get(null)
+  const broken = Object.entries(data).some(([key, health]) => (
+    key.endsWith('.health') && health?.version === version && Object.keys(health.issues ?? {}).length > 0
+  ))
+
+  await chrome.action.setBadgeText({ text: broken ? '!' : '' })
+  await chrome.action.setTitle({ title: broken ? 'BrokerTune: alguna función puede no funcionar. Abre el popup para ver cuál.' : '' })
+
+  if (broken) {
+    await chrome.action.setBadgeBackgroundColor({ color: '#ffbf47' })
+    await chrome.action.setBadgeTextColor({ color: '#13161d' })
+  }
 }
 
 /**

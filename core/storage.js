@@ -45,3 +45,30 @@ async function saveSettings (brokerId, settings) {
 
   await chrome.storage.local.set(Object.fromEntries(entries))
 }
+
+/**
+ * Selectores que no se encontraron en la página, por función. Se guardan con la versión de la extensión: al actualizar
+ * se descartan, porque la nueva versión puede traer el arreglo.
+ * @typedef {Object} SelectorHealth
+ * @property {string} version
+ * @property {Record<string, string[]>} issues Rutas de `selectors` (o selectores) que faltan, por función.
+ */
+
+/**
+ * @param {string} brokerId
+ */
+function getHealthKey (brokerId) {
+  return `${brokerId}.health`
+}
+
+/**
+ * Funciones del broker con algún selector que falta, según la última comprobación de esta versión.
+ * @param {string} brokerId
+ * @returns {Promise<Record<string, string[]>>}
+ */
+async function loadSelectorIssues (brokerId) {
+  const key = getHealthKey(brokerId)
+  const { [key]: health } = await chrome.storage.local.get(key)
+
+  return health?.version === chrome.runtime.getManifest().version ? health.issues : {}
+}

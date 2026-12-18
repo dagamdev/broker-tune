@@ -69,7 +69,7 @@ function setPanelOpen (open) {
 function renderPanel () {
   if (!panel) return
 
-  panel.controls.render(featureStates)
+  panel.controls.render(featureStates, selectorIssues)
   panel.root.dataset.theme = panel.toggle.parentElement.dataset.theme = getUiTheme()
 }
 

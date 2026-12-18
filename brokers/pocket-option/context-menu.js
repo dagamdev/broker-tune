@@ -17,7 +17,7 @@ extendBroker('pocket-option', {
     drawTools: DRAW_TOOLS,
 
     selectDrawTool (id) {
-      return useDrawingsMenu(`${selectors.advancedContextMenu.drawItem}[data-type="${id}"]`)
+      return useDrawingsMenu(`${selectors.advancedContextMenu.drawItem}[data-type="${id}"]`, 'advancedContextMenu.drawItem')
     },
 
     clearDrawings () {
@@ -25,8 +25,10 @@ extendBroker('pocket-option', {
     },
 
     async openSettings () {
-      const { menuButton, settingsButton } = selectors.profileMenu
-      if (await findAndClick(menuButton, 10)) await findAndClick(settingsButton, 10)
+      const options = { feature: 'advancedContextMenu', attempts: 10 }
+      const menuButton = await findChecked('profileMenu.menuButton', options)
+      menuButton?.click()
+      if (menuButton) (await findChecked('profileMenu.settingsButton', options))?.click()
     }
   }
 })
@@ -34,15 +36,18 @@ extendBroker('pocket-option', {
 /**
  * Pulsa una opción del menú de dibujos. Si estaba cerrado, lo abre y lo vuelve a cerrar.
  * @param {string} optionQuery
+ * @param {string} [checkedPath] Ruta de `selectors` que se anota si la opción no aparece
  */
-async function useDrawingsMenu (optionQuery) {
-  const { drawButton, drawMenu } = selectors.advancedContextMenu
+async function useDrawingsMenu (optionQuery, checkedPath) {
+  const { drawMenu } = selectors.advancedContextMenu
   const wasOpen = Boolean(document.querySelector(drawMenu))
 
-  if (!wasOpen) await findAndClick(drawButton, 10)
+  if (!wasOpen) (await findChecked('advancedContextMenu.drawButton', { attempts: 4 }))?.click()
 
-  // Borrar dibujos no aparece si no hay ninguno
-  await findAndClick(optionQuery, 4)
+  // Borrar dibujos no aparece si no hay ninguno, así que no se anota
+  const option = await findElement(optionQuery, 4)
+  option?.click()
+  if (checkedPath) reportSelector('advancedContextMenu', checkedPath, Boolean(option))
 
   // Pocket Option cierra sus menús al pulsar fuera de ellos, no con su propio botón
   if (!wasOpen) document.body.dispatchEvent(new MouseEvent('mousedown', { bubbles: true }))

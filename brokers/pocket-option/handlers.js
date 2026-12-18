@@ -30,7 +30,7 @@ extendBroker('pocket-option', {
 async function selectPocketTheme (themeName) {
   if (activeBroker.parseTheme(document.documentElement.className) === themeName) return
 
-  const { menuButton, settingsButton, themeButton, themeOptions, closeButton } = selectors.profileMenu
+  const { themeOptions, closeButton } = selectors.profileMenu
   const themeOption = `${themeOptions}[data-pm-theme="${themeName}"]`
 
   if (document.querySelector(themeOption)) {
@@ -38,9 +38,15 @@ async function selectPocketTheme (themeName) {
     return
   }
 
-  for (const button of [menuButton, settingsButton, themeButton, themeOption]) {
+  const steps = ['profileMenu.menuButton', 'profileMenu.settingsButton', 'profileMenu.themeButton', 'profileMenu.themeOptions']
+
+  for (const step of steps) {
     // Si falta un paso se detiene, para no pulsar nada fuera de lugar
-    if (!await findAndClick(button, 10)) break
+    const element = await findChecked(step, { feature: 'deepDarkMode', attempts: 10 })
+    if (!element) break
+
+    if (step === 'profileMenu.themeOptions') document.querySelector(themeOption)?.click()
+    else element.click()
   }
 
   document.querySelector(closeButton)?.click()

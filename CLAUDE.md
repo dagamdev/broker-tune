@@ -30,7 +30,7 @@ Script del paquete (cambiar el índice de `content_scripts`: 0 Quotex, 1 Pocket 
 node -e "
 const fs=require('fs');const c=require('./manifest.json').content_scripts[1];
 const css=c.css.map(f=>fs.readFileSync(f,'utf8')).join('\n');
-const stub='const chrome={storage:{local:{get:async()=>({\"pocket-option.featureStates\":{advancedContextMenu:true,tradeScreenshots:true}}),set:async()=>{}}},runtime:{onMessage:{addListener(){}}}};';
+const stub='const chrome={storage:{local:{get:async()=>({\"pocket-option.featureStates\":{advancedContextMenu:true,tradeScreenshots:true}}),set:async()=>{}}},runtime:{getManifest:()=>({version:\"0\"}),onMessage:{addListener(){}}}};';
 const js=c.js.map(f=>fs.readFileSync(f,'utf8')).join('\n;\n');
 fs.writeFileSync(process.argv[1],'document.dispatchEvent(new Event(\"brokertune:stop\"));const st=document.createElement(\"style\");st.textContent='+JSON.stringify(css)+';document.head.append(st);(function(){'+stub+js+'\n;window.__bt={tradeScreenshots};})();')
 " "<scratchpad>/bundle.js"
@@ -51,5 +51,10 @@ fs.writeFileSync(process.argv[1],'document.dispatchEvent(new Event(\"brokertune:
   son HTML. En Quotex, indicadores (`.FU1Jc`) y dibujos (`.BGMCh`) van en la misma lista con clases distintas.
 - **Menú de dibujos de Pocket Option:** se cierra con `mousedown` fuera, no con su botón. Las herramientas se dibujan en
   el precio actual.
+- **Monitor (`monitor/`):** el Cloudflare de Quotex bloquea el Chrome automatizado (también con ventana: bucle de
+  verificación), así que el monitor solo revisa Pocket Option y a Quotex lo vigila la extensión. No intentar saltarlo.
+  `pnpm login` es un comando propio de pnpm (npm registry): no usar ese nombre para scripts.
+- **Demo sin cuenta de Pocket Option (try-demo):** no tiene menú de usuario ni barra de favoritos, así que ahí no se
+  comprueban selectores (`isCheckedPage`). Con el gráfico de línea, el menú de temporalidades no muestra ninguna.
 - Para ver qué cambia en la página al abrir o cerrar una operación, un `MutationObserver` que registre nodos añadidos y
   quitados es lo más rápido.
